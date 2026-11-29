@@ -3,7 +3,7 @@ window.SITE = {
   email: "elkamilirajae@gmail.com",
   github: "https://github.com/rajaeelkamili",
   linkedin: "https://www.linkedin.com/in/rajae-elkamili",
-  cv: "cv/CV_Rajae_Elkamili.pdf",
+  cv: { en: "cv/CV_Rajae_Elkamili_EN.pdf", fr: "cv/CV_Rajae_Elkamili_FR.pdf" },
 };
 
 window.I18N = {
@@ -19,7 +19,7 @@ window.I18N = {
       roles: ["Agentic AI", "RAG systems", "Applied machine learning", "MLOps", "Full-stack AI products"],
     },
     stats: [
-      { n: 17, s: "+", l: "projects built" },
+      { n: 18, s: "+", l: "projects built" },
       { n: 2, s: "", l: "industrial internships" },
       { n: 7, s: "", l: "AWS & Cisco certifications" },
       { n: 3, s: "", l: "languages spoken" },
@@ -127,7 +127,7 @@ window.I18N = {
       roles: ["IA agentique", "Systèmes RAG", "Machine learning appliqué", "MLOps", "Produits IA full-stack"],
     },
     stats: [
-      { n: 17, s: "+", l: "projets réalisés" },
+      { n: 18, s: "+", l: "projets réalisés" },
       { n: 2, s: "", l: "stages en milieu industriel" },
       { n: 7, s: "", l: "certifications AWS et Cisco" },
       { n: 3, s: "", l: "langues parlées" },
@@ -443,6 +443,26 @@ window.PROJECTS = [
     galleryWide: true,
     stack: ["Python", "NumPy", "Matplotlib", "Streamlit"],
     links: { repo: "https://github.com/rajaeelkamili/LPWAN-Simulation" },
+  },
+  {
+    id: "iiot-5g", cats: ["iot", "ml"], status: "private", year: "2026",
+    icon: "radio",
+    title: { en: "IIoT over 4G/5G: Simulation, Scheduling and AI Latency Prediction", fr: "IIoT sur 4G/5G : simulation, ordonnancement et prédiction de latence par IA" },
+    org: { en: "Team project, Advanced Mobile Systems module (3 students)", fr: "Projet d'équipe, module Systèmes mobiles avancés (3 étudiantes)" },
+    tag: { en: "A validated network simulator, scheduling experiments and a model that predicts packet latency.", fr: "Un simulateur réseau validé, des expériences d'ordonnancement et un modèle qui prédit la latence des paquets." },
+    problem: { en: "In an industrial IoT network, can packet latency be predicted from load and configuration, how does it differ between LTE-like and 5G-like setups, and how can critical packets (alarms) be protected when traffic arrives in bursts?", fr: "Dans un réseau IoT industriel, peut-on prédire la latence d'un paquet à partir de la charge et de la configuration, comment cela change-t-il entre LTE-like et 5G-like, et comment protéger les paquets critiques (alarmes) quand le trafic arrive en rafales ?" },
+    approach: {
+      en: ["Discrete-event simulator in SimPy: sensors, queue, throughput, jitter, losses, bursts.", "Schedulers compared: FIFO, strict priority, rigid slicing and WFQ.", "Validation of the simulator against the theoretical M/G/1 queue.", "Latency regression and threshold-violation classification for 3GPP-style industrial use cases, tested on unseen runs and unseen bursty traffic.", "95% confidence intervals by bootstrap, sensitivity studies (buffer, throughput, delay, jitter).", "Interactive Streamlit platform with animated queue replay."],
+      fr: ["Simulateur à événements discrets avec SimPy : capteurs, file, débit, gigue, pertes, rafales.", "Ordonnanceurs comparés : FIFO, priorité stricte, slicing rigide et WFQ.", "Validation du simulateur face à la file M/G/1 théorique.", "Régression de la latence et classification des dépassements de seuil pour des cas d'usage industriels de type 3GPP, testées sur des simulations et un trafic en rafales jamais vus.", "Intervalles de confiance à 95 % par bootstrap, études de sensibilité (buffer, débit, délai, gigue).", "Plateforme Streamlit interactive avec rejeu animé de la file."]
+    },
+    results: {
+      en: ["Simulator within 0.20% of the M/G/1 theory on average (max 1.79%).", "Latency prediction: 3.9 ms mean absolute error with Gradient Boosting against 18.4 ms for the baseline, on unseen simulations.", "Priority for critical packets gives statistically significant gains (95% CI): for example, P95 latency down by about 40 ms on LTE-like at high load.", "Honest negative result: for small 60-byte cyclic packets, priority brings almost nothing (P95 gain at most 0.27 ms)."],
+      fr: ["Simulateur à 0,20 % en moyenne de la théorie M/G/1 (maximum 1,79 %).", "Prédiction de la latence : erreur absolue moyenne de 3,9 ms avec Gradient Boosting contre 18,4 ms pour la baseline, sur des simulations jamais vues.", "La priorité pour les paquets critiques apporte des gains statistiquement significatifs (IC 95 %) : par exemple, latence P95 réduite d'environ 40 ms en LTE-like sous forte charge.", "Résultat négatif assumé : pour les petits paquets cycliques de 60 octets, la priorité n'apporte presque rien (gain P95 au maximum 0,27 ms)."]
+    },
+    gallery: ["assets/img/iiot-mg1.webp", "assets/img/iiot-slicing.webp", "assets/img/iiot-latency.webp"],
+    galleryWide: true,
+    notes: { en: "Course project done with two classmates, Houda Riad and Chaimae Bahlaouane. Private repository.", fr: "Projet de module réalisé avec deux camarades, Houda Riad et Chaimae Bahlaoui. Dépôt privé." },
+    stack: ["Python", "SimPy", "scikit-learn", "Gradient Boosting", "Streamlit", "Plotly"],
   },
   {
     id: "ransomware-lab", cats: ["cyber"], status: "private", year: "2025",
