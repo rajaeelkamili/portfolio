@@ -15,7 +15,7 @@ Static portfolio (HTML, CSS, vanilla JavaScript), served by GitHub Pages at http
 - `assets/app.js`: rendering, filters, project case studies, animations
 - `assets/style.css`: design
 - `assets/img/`: screenshots and the social preview image
-- `cv/CV_Rajae_Elkamili.pdf`: CV
+- `cv/CV_Rajae_Elkamili_EN.pdf` and `cv/CV_Rajae_Elkamili_FR.pdf`: CV (one page each)
 
 ## Add or edit a project
 Edit the `PROJECTS` array in `assets/data.js` (one object per project, text in `en` and `fr`). No build step.

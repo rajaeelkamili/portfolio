@@ -58,7 +58,7 @@
 
     set("h-badge", t.hero.badge); set("h-eyebrow", t.hero.eyebrow); set("h-t1", t.hero.title1 + " "); set("h-t2", t.hero.title2);
     set("h-lede", t.hero.lede); set("h-c1", t.hero.cta1 + " ↓"); set("h-c2", t.hero.cta2); set("h-c3", t.hero.cta3);
-    $("#h-c2").href = S.cv; $("#c-cv").href = S.cv;
+    $("#h-c2").href = S.cv[lang]; $("#c-cv").href = S.cv[lang];
     set("fig-cap", lang === "fr" ? "Projet privé : architecture présentée à haut niveau." : "Private project: architecture shown at a high level.");
 
     var counts = [P.length].concat(t.stats.slice(1).map(function (s) { return s.n; }));
