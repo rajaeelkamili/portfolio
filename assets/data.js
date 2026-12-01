@@ -429,6 +429,48 @@ window.PROJECTS = [
     stack: ["Python", "Whisper", "IoT"],
   },
   {
+    id: "nexus-twin", cats: ["iot", "ml"], status: "wip", year: "2026",
+    icon: "factory",
+    title: { en: "NEXUS: Industrial Digital Twin", fr: "NEXUS : jumeau numérique industriel" },
+    tag: { en: "Platform skeleton for monitoring equipment, detecting anomalies and estimating remaining useful life. In progress.", fr: "Squelette de plateforme pour surveiller des équipements, détecter des anomalies et estimer la durée de vie restante. En cours." },
+    problem: { en: "Monitor industrial equipment, detect abnormal behaviour and anticipate failures from sensor data.", fr: "Surveiller des équipements industriels, détecter les comportements anormaux et anticiper les pannes à partir de données de capteurs." },
+    approach: {
+      en: ["FastAPI backend with sensor, prediction, simulation and recommendation endpoints.", "MQTT and Kafka ingestion, InfluxDB storage, React and TypeScript dashboard.", "Modeling and evaluation plan written first: temporal splits, false alarm rate, drift monitoring.", "Loader and NASA scoring for the C-MAPSS benchmark, ready for a real remaining-useful-life model."],
+      fr: ["Backend FastAPI avec endpoints capteurs, prédictions, simulation et recommandations.", "Ingestion MQTT et Kafka, stockage InfluxDB, tableau de bord React et TypeScript.", "Plan de modélisation et d'évaluation rédigé en premier : découpage temporel, taux de fausses alarmes, suivi de la dérive.", "Chargeur et score NASA pour le benchmark C-MAPSS, prêts pour un vrai modèle de durée de vie restante."]
+    },
+    notes: { en: "In progress. Models currently run on simulated data; the next step is a real remaining-useful-life model on C-MAPSS.", fr: "En cours. Les modèles tournent pour l'instant sur des données simulées ; la prochaine étape est un vrai modèle de durée de vie restante sur C-MAPSS." },
+    stack: ["Python", "FastAPI", "scikit-learn", "MQTT", "Kafka", "InfluxDB", "React", "Docker"],
+    links: { repo: "https://github.com/rajaeelkamili/intelligent-industrial-digital-twin" },
+  },
+  {
+    id: "agentforge", cats: ["agentic"], status: "wip", year: "2026",
+    icon: "workflow",
+    title: { en: "AgentForge: Multi-Agent Engineering Pipeline", fr: "AgentForge : pipeline d'agents d'ingénierie logicielle" },
+    tag: { en: "A multi-agent pipeline that turns a written requirement into code, tests and deployment files. In progress.", fr: "Un pipeline multi-agents qui transforme un besoin écrit en code, tests et fichiers de déploiement. En cours." },
+    problem: { en: "Explore how specialised agents can cooperate to build a small application, with a human approving key steps.", fr: "Explorer comment des agents spécialisés peuvent coopérer pour construire une petite application, avec validation humaine aux étapes clés." },
+    approach: {
+      en: ["Specialised agents: requirements, architecture, developer, tester, debugger, reviewer, security, deployer.", "Staged orchestration with a test and debug loop and human approval gates.", "FastAPI API, Streamlit and React interfaces, SQLite, Docker and Kubernetes manifests.", "Pluggable LLM provider, with a mock mode that needs no API key."],
+      fr: ["Agents spécialisés : besoins, architecture, développeur, testeur, débogueur, relecteur, sécurité, déploiement.", "Orchestration par étapes avec boucle de test et de débogage et validations humaines.", "API FastAPI, interfaces Streamlit et React, SQLite, Docker et manifestes Kubernetes.", "Fournisseur de LLM interchangeable, avec un mode simulé sans clé d'API."]
+    },
+    notes: { en: "In progress. Next steps: isolate code execution and add more tests.", fr: "En cours. Prochaines étapes : isoler l'exécution du code et ajouter des tests." },
+    stack: ["Python", "FastAPI", "Streamlit", "React", "Docker", "Kubernetes", "pytest"],
+    links: { repo: "https://github.com/rajaeelkamili/AgentForge" },
+  },
+  {
+    id: "agent-reliability", cats: ["agentic", "ml"], status: "wip", year: "2026",
+    icon: "pipeline",
+    title: { en: "Agent Reliability and Cost Platform", fr: "Plateforme de fiabilité et de coût pour agents IA" },
+    tag: { en: "A platform to trace, evaluate and route LLM agents by quality, latency and cost. In progress.", fr: "Une plateforme pour tracer, évaluer et router des agents LLM selon la qualité, la latence et le coût. En cours." },
+    problem: { en: "Make LLM applications measurable: what an agent run costs, how reliable it is, and which model to use for a given task.", fr: "Rendre les applications LLM mesurables : combien coûte une exécution d'agent, sa fiabilité, et quel modèle utiliser pour une tâche donnée." },
+    approach: {
+      en: ["FastAPI and async SQLAlchemy backend with traces, spans, model registry, benchmarks and evaluation runs.", "Routing service choosing a model under cost, latency and quality constraints.", "Failure detection and reliability analytics, OpenTelemetry and Prometheus configuration.", "React, TypeScript and Recharts dashboard; Docker Compose setup."],
+      fr: ["Backend FastAPI et SQLAlchemy asynchrone avec traces, spans, registre de modèles, benchmarks et évaluations.", "Service de routage choisissant un modèle sous contraintes de coût, de latence et de qualité.", "Détection des échecs et analyses de fiabilité, configuration OpenTelemetry et Prometheus.", "Tableau de bord React, TypeScript et Recharts ; déploiement Docker Compose."]
+    },
+    notes: { en: "In progress. Quality scores used for routing are placeholders to be replaced by measured evaluations.", fr: "En cours. Les scores de qualité utilisés pour le routage sont provisoires et seront remplacés par des évaluations mesurées." },
+    stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "OpenTelemetry", "React", "Docker"],
+    links: { repo: "https://github.com/rajaeelkamili/agent-reliability-platform" },
+  },
+  {
     id: "lorawan", cats: ["iot"], status: "public", year: "2026",
     icon: "radio",
     title: { en: "LoRaWAN & LPWAN Network Simulation", fr: "Simulation de réseaux LoRaWAN et LPWAN" },
