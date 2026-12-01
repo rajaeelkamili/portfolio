@@ -264,6 +264,44 @@ window.PROJECTS = [
     stack: ["LangChain", "Qwen2.5", "Ollama", "ChromaDB", "BM25", "FastAPI", "React", "Tailwind", "Docker"],
   },
   {
+    id: "anomaly-prototype", cats: ["ml", "iot"], status: "public", year: "2026", featured: true,
+    icon: "wave",
+    title: { en: "Sensor Anomaly Detection on a Test Bench (SKAB)", fr: "Détection d'anomalies capteurs sur banc d'essai (SKAB)" },
+    tag: { en: "Unsupervised detection on 8 sensors: isolation forest, ECOD and a PyTorch autoencoder, with dashboard and API.", fr: "Détection non supervisée sur 8 capteurs : isolation forest, ECOD et autoencodeur PyTorch, avec tableau de bord et API." },
+    problem: { en: "Detect abnormal behaviour in multivariate sensor signals without labelled failures, and measure honestly how many false alarms each method raises.", fr: "Détecter un comportement anormal dans des signaux de capteurs multivariés sans pannes étiquetées, et mesurer honnêtement le nombre de fausses alarmes de chaque méthode." },
+    approach: {
+      en: ["Public SKAB benchmark (8 sensors, water circulation test bench), 16 test runs.", "Unsupervised protocol: each run is compared to its own first 540 s of normal operation; no anomaly label is used for training or thresholds.", "Three detectors compared: isolation forest, ECOD (PyOD) and a PyTorch autoencoder on sliding windows, plus change-point detection with ruptures.", "Point-level and event-level precision, recall and false alarms; AUROC; automatic report with figures.", "Streamlit dashboard, FastAPI API with Swagger, 9 automated tests."],
+      fr: ["Benchmark public SKAB (8 capteurs, banc de circulation d'eau), 16 essais.", "Protocole non supervisé : chaque essai est comparé à ses 540 premières secondes de fonctionnement normal ; aucune étiquette d'anomalie n'est utilisée pour l'entraînement ou les seuils.", "Trois détecteurs comparés : isolation forest, ECOD (PyOD) et autoencodeur PyTorch sur fenêtres glissantes, plus détection de ruptures avec ruptures.", "Précision, rappel et fausses alarmes par point et par événement ; AUROC ; rapport automatique avec figures.", "Tableau de bord Streamlit, API FastAPI avec Swagger, 9 tests automatisés."]
+    },
+    results: {
+      en: ["The autoencoder ranks anomalies best (AUROC 0.88) but still raises many false alarms (false alarm rate 0.34).", "Isolation forest and ECOD raise no alarm at the chosen threshold and rank poorly (AUROC 0.65 and 0.46).", "A model trained once on the normal file fails on the runs (operating regime shift), documented as a negative result."],
+      fr: ["L'autoencodeur classe le mieux les anomalies (AUROC 0,88) mais déclenche encore beaucoup de fausses alarmes (taux 0,34).", "L'isolation forest et ECOD ne déclenchent aucune alarme au seuil choisi et classent mal (AUROC 0,65 et 0,46).", "Un modèle entraîné une fois sur le fichier normal échoue sur les essais (changement de régime), documenté comme résultat négatif."]
+    },
+    notes: { en: "Prototype on a water-circulation bench, not an engine bench. Results do not transfer as is. Next: stationary features, adaptive threshold, Docker.", fr: "Prototype sur un banc de circulation d'eau, pas un banc moteur. Les résultats ne se transposent pas tels quels. Suite : variables stationnarisées, seuil adaptatif, Docker." },
+    stack: ["Python", "PyTorch", "scikit-learn", "PyOD", "Streamlit", "FastAPI"],
+    links: { repo: "https://github.com/rajaeelkamili/sensor-anomaly-skab" },
+  },
+  {
+    id: "iiot-5g", cats: ["iot", "ml"], status: "private", year: "2026", featured: true,
+    icon: "radio",
+    title: { en: "IIoT over 4G/5G: Simulation, Scheduling and AI Latency Prediction", fr: "IIoT sur 4G/5G : simulation, ordonnancement et prédiction de latence par IA" },
+    org: { en: "Team project (3 students)", fr: "Projet d'équipe (3 étudiantes)" },
+    tag: { en: "A validated network simulator, scheduling experiments and a model that predicts packet latency.", fr: "Un simulateur réseau validé, des expériences d'ordonnancement et un modèle qui prédit la latence des paquets." },
+    problem: { en: "In an industrial IoT network, can packet latency be predicted from load and configuration, how does it differ between LTE-like and 5G-like setups, and how can critical packets (alarms) be protected when traffic arrives in bursts?", fr: "Dans un réseau IoT industriel, peut-on prédire la latence d'un paquet à partir de la charge et de la configuration, comment cela change-t-il entre LTE-like et 5G-like, et comment protéger les paquets critiques (alarmes) quand le trafic arrive en rafales ?" },
+    approach: {
+      en: ["Discrete-event simulator in SimPy: sensors, queue, throughput, jitter, losses, bursts.", "Schedulers compared: FIFO, strict priority, rigid slicing and WFQ.", "Validation of the simulator against the theoretical M/G/1 queue.", "Latency regression and threshold-violation classification for 3GPP-style industrial use cases, tested on unseen runs and unseen bursty traffic.", "95% confidence intervals by bootstrap, sensitivity studies (buffer, throughput, delay, jitter).", "Interactive Streamlit platform with animated queue replay."],
+      fr: ["Simulateur à événements discrets avec SimPy : capteurs, file, débit, gigue, pertes, rafales.", "Ordonnanceurs comparés : FIFO, priorité stricte, slicing rigide et WFQ.", "Validation du simulateur face à la file M/G/1 théorique.", "Régression de la latence et classification des dépassements de seuil pour des cas d'usage industriels de type 3GPP, testées sur des simulations et un trafic en rafales jamais vus.", "Intervalles de confiance à 95 % par bootstrap, études de sensibilité (buffer, débit, délai, gigue).", "Plateforme Streamlit interactive avec rejeu animé de la file."]
+    },
+    results: {
+      en: ["Simulator within 0.20% of the M/G/1 theory on average (max 1.79%).", "Latency prediction: 3.9 ms mean absolute error with Gradient Boosting against 18.4 ms for the baseline, on unseen simulations.", "Priority for critical packets gives statistically significant gains (95% CI): for example, P95 latency down by about 40 ms on LTE-like at high load.", "Honest negative result: for small 60-byte cyclic packets, priority brings almost nothing (P95 gain at most 0.27 ms)."],
+      fr: ["Simulateur à 0,20 % en moyenne de la théorie M/G/1 (maximum 1,79 %).", "Prédiction de la latence : erreur absolue moyenne de 3,9 ms avec Gradient Boosting contre 18,4 ms pour la baseline, sur des simulations jamais vues.", "La priorité pour les paquets critiques apporte des gains statistiquement significatifs (IC 95 %) : par exemple, latence P95 réduite d'environ 40 ms en LTE-like sous forte charge.", "Résultat négatif assumé : pour les petits paquets cycliques de 60 octets, la priorité n'apporte presque rien (gain P95 au maximum 0,27 ms)."]
+    },
+    gallery: ["assets/img/iiot-mg1.webp", "assets/img/iiot-slicing.webp", "assets/img/iiot-latency.webp"],
+    galleryWide: true,
+    notes: { en: "Advanced Mobile Systems course project done with two classmates, Houda Riad and Chaimae Bahlaouane. Private repository.", fr: "Projet du module Systèmes mobiles avancés réalisé avec deux camarades, Houda Riad et Chaimae Bahlaoui. Dépôt privé." },
+    stack: ["Python", "SimPy", "scikit-learn", "Gradient Boosting", "Streamlit", "Plotly"],
+  },
+  {
     id: "pfe-search-assistant", cats: ["agentic"], status: "public", year: "2026", featured: true,
     icon: "target",
     title: { en: "PFE Search Assistant", fr: "PFE Search Assistant" },
@@ -350,6 +388,48 @@ window.PROJECTS = [
     links: { repo: "https://github.com/rajaeelkamili/mlops-digits-deployment" },
   },
   {
+    id: "nexus-twin", cats: ["iot", "ml"], status: "wip", year: "2026",
+    icon: "factory",
+    title: { en: "NEXUS: Industrial Digital Twin", fr: "NEXUS : jumeau numérique industriel" },
+    tag: { en: "Platform skeleton for monitoring equipment, detecting anomalies and estimating remaining useful life. In progress.", fr: "Squelette de plateforme pour surveiller des équipements, détecter des anomalies et estimer la durée de vie restante. En cours." },
+    problem: { en: "Monitor industrial equipment, detect abnormal behaviour and anticipate failures from sensor data.", fr: "Surveiller des équipements industriels, détecter les comportements anormaux et anticiper les pannes à partir de données de capteurs." },
+    approach: {
+      en: ["FastAPI backend with sensor, prediction, simulation and recommendation endpoints.", "MQTT and Kafka ingestion, InfluxDB storage, React and TypeScript dashboard.", "Modeling and evaluation plan written first: temporal splits, false alarm rate, drift monitoring.", "Loader and NASA scoring for the C-MAPSS benchmark, ready for a real remaining-useful-life model."],
+      fr: ["Backend FastAPI avec endpoints capteurs, prédictions, simulation et recommandations.", "Ingestion MQTT et Kafka, stockage InfluxDB, tableau de bord React et TypeScript.", "Plan de modélisation et d'évaluation rédigé en premier : découpage temporel, taux de fausses alarmes, suivi de la dérive.", "Chargeur et score NASA pour le benchmark C-MAPSS, prêts pour un vrai modèle de durée de vie restante."]
+    },
+    notes: { en: "In progress. Models currently run on simulated data; the next step is a real remaining-useful-life model on C-MAPSS.", fr: "En cours. Les modèles tournent pour l'instant sur des données simulées ; la prochaine étape est un vrai modèle de durée de vie restante sur C-MAPSS." },
+    stack: ["Python", "FastAPI", "scikit-learn", "MQTT", "Kafka", "InfluxDB", "React", "Docker"],
+    links: { repo: "https://github.com/rajaeelkamili/intelligent-industrial-digital-twin" },
+  },
+  {
+    id: "agentforge", cats: ["agentic"], status: "wip", year: "2026",
+    icon: "workflow",
+    title: { en: "AgentForge: Multi-Agent Engineering Pipeline", fr: "AgentForge : pipeline d'agents d'ingénierie logicielle" },
+    tag: { en: "A multi-agent pipeline that turns a written requirement into code, tests and deployment files. In progress.", fr: "Un pipeline multi-agents qui transforme un besoin écrit en code, tests et fichiers de déploiement. En cours." },
+    problem: { en: "Explore how specialised agents can cooperate to build a small application, with a human approving key steps.", fr: "Explorer comment des agents spécialisés peuvent coopérer pour construire une petite application, avec validation humaine aux étapes clés." },
+    approach: {
+      en: ["Specialised agents: requirements, architecture, developer, tester, debugger, reviewer, security, deployer.", "Staged orchestration with a test and debug loop and human approval gates.", "FastAPI API, Streamlit and React interfaces, SQLite, Docker and Kubernetes manifests.", "Pluggable LLM provider, with a mock mode that needs no API key."],
+      fr: ["Agents spécialisés : besoins, architecture, développeur, testeur, débogueur, relecteur, sécurité, déploiement.", "Orchestration par étapes avec boucle de test et de débogage et validations humaines.", "API FastAPI, interfaces Streamlit et React, SQLite, Docker et manifestes Kubernetes.", "Fournisseur de LLM interchangeable, avec un mode simulé sans clé d'API."]
+    },
+    notes: { en: "In progress. Next steps: isolate code execution and add more tests.", fr: "En cours. Prochaines étapes : isoler l'exécution du code et ajouter des tests." },
+    stack: ["Python", "FastAPI", "Streamlit", "React", "Docker", "Kubernetes", "pytest"],
+    links: { repo: "https://github.com/rajaeelkamili/AgentForge" },
+  },
+  {
+    id: "agent-reliability", cats: ["agentic", "ml"], status: "wip", year: "2026",
+    icon: "pipeline",
+    title: { en: "Agent Reliability and Cost Platform", fr: "Plateforme de fiabilité et de coût pour agents IA" },
+    tag: { en: "A platform to trace, evaluate and route LLM agents by quality, latency and cost. In progress.", fr: "Une plateforme pour tracer, évaluer et router des agents LLM selon la qualité, la latence et le coût. En cours." },
+    problem: { en: "Make LLM applications measurable: what an agent run costs, how reliable it is, and which model to use for a given task.", fr: "Rendre les applications LLM mesurables : combien coûte une exécution d'agent, sa fiabilité, et quel modèle utiliser pour une tâche donnée." },
+    approach: {
+      en: ["FastAPI and async SQLAlchemy backend with traces, spans, model registry, benchmarks and evaluation runs.", "Routing service choosing a model under cost, latency and quality constraints.", "Failure detection and reliability analytics, OpenTelemetry and Prometheus configuration.", "React, TypeScript and Recharts dashboard; Docker Compose setup."],
+      fr: ["Backend FastAPI et SQLAlchemy asynchrone avec traces, spans, registre de modèles, benchmarks et évaluations.", "Service de routage choisissant un modèle sous contraintes de coût, de latence et de qualité.", "Détection des échecs et analyses de fiabilité, configuration OpenTelemetry et Prometheus.", "Tableau de bord React, TypeScript et Recharts ; déploiement Docker Compose."]
+    },
+    notes: { en: "In progress. Quality scores used for routing are placeholders to be replaced by measured evaluations.", fr: "En cours. Les scores de qualité utilisés pour le routage sont provisoires et seront remplacés par des évaluations mesurées." },
+    stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "OpenTelemetry", "React", "Docker"],
+    links: { repo: "https://github.com/rajaeelkamili/agent-reliability-platform" },
+  },
+  {
     id: "sentiment-lstm", cats: ["ml"], status: "public", year: "2026",
     icon: "text",
     title: { en: "Sentiment Analysis with a Bidirectional LSTM", fr: "Analyse de sentiment avec un LSTM bidirectionnel" },
@@ -401,24 +481,6 @@ window.PROJECTS = [
     links: { repo: "https://github.com/rajaeelkamili/titanic-survival-classifier" },
   },
   {
-    id: "anomaly-prototype", cats: ["ml", "iot"], status: "public", year: "2026",
-    icon: "wave",
-    title: { en: "Sensor Anomaly Detection on a Test Bench (SKAB)", fr: "Détection d'anomalies capteurs sur banc d'essai (SKAB)" },
-    tag: { en: "Unsupervised detection on 8 sensors: isolation forest, ECOD and a PyTorch autoencoder, with dashboard and API.", fr: "Détection non supervisée sur 8 capteurs : isolation forest, ECOD et autoencodeur PyTorch, avec tableau de bord et API." },
-    problem: { en: "Detect abnormal behaviour in multivariate sensor signals without labelled failures, and measure honestly how many false alarms each method raises.", fr: "Détecter un comportement anormal dans des signaux de capteurs multivariés sans pannes étiquetées, et mesurer honnêtement le nombre de fausses alarmes de chaque méthode." },
-    approach: {
-      en: ["Public SKAB benchmark (8 sensors, water circulation test bench), 16 test runs.", "Unsupervised protocol: each run is compared to its own first 540 s of normal operation; no anomaly label is used for training or thresholds.", "Three detectors compared: isolation forest, ECOD (PyOD) and a PyTorch autoencoder on sliding windows, plus change-point detection with ruptures.", "Point-level and event-level precision, recall and false alarms; AUROC; automatic report with figures.", "Streamlit dashboard, FastAPI API with Swagger, 9 automated tests."],
-      fr: ["Benchmark public SKAB (8 capteurs, banc de circulation d'eau), 16 essais.", "Protocole non supervisé : chaque essai est comparé à ses 540 premières secondes de fonctionnement normal ; aucune étiquette d'anomalie n'est utilisée pour l'entraînement ou les seuils.", "Trois détecteurs comparés : isolation forest, ECOD (PyOD) et autoencodeur PyTorch sur fenêtres glissantes, plus détection de ruptures avec ruptures.", "Précision, rappel et fausses alarmes par point et par événement ; AUROC ; rapport automatique avec figures.", "Tableau de bord Streamlit, API FastAPI avec Swagger, 9 tests automatisés."]
-    },
-    results: {
-      en: ["The autoencoder ranks anomalies best (AUROC 0.88) but still raises many false alarms (false alarm rate 0.34).", "Isolation forest and ECOD raise no alarm at the chosen threshold and rank poorly (AUROC 0.65 and 0.46).", "A model trained once on the normal file fails on the runs (operating regime shift), documented as a negative result."],
-      fr: ["L'autoencodeur classe le mieux les anomalies (AUROC 0,88) mais déclenche encore beaucoup de fausses alarmes (taux 0,34).", "L'isolation forest et ECOD ne déclenchent aucune alarme au seuil choisi et classent mal (AUROC 0,65 et 0,46).", "Un modèle entraîné une fois sur le fichier normal échoue sur les essais (changement de régime), documenté comme résultat négatif."]
-    },
-    notes: { en: "Prototype on a water-circulation bench, not an engine bench. Results do not transfer as is. Next: stationary features, adaptive threshold, Docker.", fr: "Prototype sur un banc de circulation d'eau, pas un banc moteur. Les résultats ne se transposent pas tels quels. Suite : variables stationnarisées, seuil adaptatif, Docker." },
-    stack: ["Python", "PyTorch", "scikit-learn", "PyOD", "Streamlit", "FastAPI"],
-    links: { repo: "https://github.com/rajaeelkamili/sensor-anomaly-skab" },
-  },
-  {
     id: "noise-whisper", cats: ["iot", "ml"], status: "wip", year: "2026",
     icon: "mic",
     title: { en: "IoT Noise Detection with Whisper", fr: "Détection de bruit IoT avec Whisper" },
@@ -427,48 +489,6 @@ window.PROJECTS = [
     approach: { en: ["Uses OpenAI's Whisper model for the audio side.", "Work in progress, private repository."], fr: ["Utilise le modèle Whisper d'OpenAI pour la partie audio.", "Travail en cours, dépôt privé."] },
     notes: { en: "In progress. Details will be added when the project is complete.", fr: "En cours. Les détails seront ajoutés quand le projet sera terminé." },
     stack: ["Python", "Whisper", "IoT"],
-  },
-  {
-    id: "nexus-twin", cats: ["iot", "ml"], status: "wip", year: "2026",
-    icon: "factory",
-    title: { en: "NEXUS: Industrial Digital Twin", fr: "NEXUS : jumeau numérique industriel" },
-    tag: { en: "Platform skeleton for monitoring equipment, detecting anomalies and estimating remaining useful life. In progress.", fr: "Squelette de plateforme pour surveiller des équipements, détecter des anomalies et estimer la durée de vie restante. En cours." },
-    problem: { en: "Monitor industrial equipment, detect abnormal behaviour and anticipate failures from sensor data.", fr: "Surveiller des équipements industriels, détecter les comportements anormaux et anticiper les pannes à partir de données de capteurs." },
-    approach: {
-      en: ["FastAPI backend with sensor, prediction, simulation and recommendation endpoints.", "MQTT and Kafka ingestion, InfluxDB storage, React and TypeScript dashboard.", "Modeling and evaluation plan written first: temporal splits, false alarm rate, drift monitoring.", "Loader and NASA scoring for the C-MAPSS benchmark, ready for a real remaining-useful-life model."],
-      fr: ["Backend FastAPI avec endpoints capteurs, prédictions, simulation et recommandations.", "Ingestion MQTT et Kafka, stockage InfluxDB, tableau de bord React et TypeScript.", "Plan de modélisation et d'évaluation rédigé en premier : découpage temporel, taux de fausses alarmes, suivi de la dérive.", "Chargeur et score NASA pour le benchmark C-MAPSS, prêts pour un vrai modèle de durée de vie restante."]
-    },
-    notes: { en: "In progress. Models currently run on simulated data; the next step is a real remaining-useful-life model on C-MAPSS.", fr: "En cours. Les modèles tournent pour l'instant sur des données simulées ; la prochaine étape est un vrai modèle de durée de vie restante sur C-MAPSS." },
-    stack: ["Python", "FastAPI", "scikit-learn", "MQTT", "Kafka", "InfluxDB", "React", "Docker"],
-    links: { repo: "https://github.com/rajaeelkamili/intelligent-industrial-digital-twin" },
-  },
-  {
-    id: "agentforge", cats: ["agentic"], status: "wip", year: "2026",
-    icon: "workflow",
-    title: { en: "AgentForge: Multi-Agent Engineering Pipeline", fr: "AgentForge : pipeline d'agents d'ingénierie logicielle" },
-    tag: { en: "A multi-agent pipeline that turns a written requirement into code, tests and deployment files. In progress.", fr: "Un pipeline multi-agents qui transforme un besoin écrit en code, tests et fichiers de déploiement. En cours." },
-    problem: { en: "Explore how specialised agents can cooperate to build a small application, with a human approving key steps.", fr: "Explorer comment des agents spécialisés peuvent coopérer pour construire une petite application, avec validation humaine aux étapes clés." },
-    approach: {
-      en: ["Specialised agents: requirements, architecture, developer, tester, debugger, reviewer, security, deployer.", "Staged orchestration with a test and debug loop and human approval gates.", "FastAPI API, Streamlit and React interfaces, SQLite, Docker and Kubernetes manifests.", "Pluggable LLM provider, with a mock mode that needs no API key."],
-      fr: ["Agents spécialisés : besoins, architecture, développeur, testeur, débogueur, relecteur, sécurité, déploiement.", "Orchestration par étapes avec boucle de test et de débogage et validations humaines.", "API FastAPI, interfaces Streamlit et React, SQLite, Docker et manifestes Kubernetes.", "Fournisseur de LLM interchangeable, avec un mode simulé sans clé d'API."]
-    },
-    notes: { en: "In progress. Next steps: isolate code execution and add more tests.", fr: "En cours. Prochaines étapes : isoler l'exécution du code et ajouter des tests." },
-    stack: ["Python", "FastAPI", "Streamlit", "React", "Docker", "Kubernetes", "pytest"],
-    links: { repo: "https://github.com/rajaeelkamili/AgentForge" },
-  },
-  {
-    id: "agent-reliability", cats: ["agentic", "ml"], status: "wip", year: "2026",
-    icon: "pipeline",
-    title: { en: "Agent Reliability and Cost Platform", fr: "Plateforme de fiabilité et de coût pour agents IA" },
-    tag: { en: "A platform to trace, evaluate and route LLM agents by quality, latency and cost. In progress.", fr: "Une plateforme pour tracer, évaluer et router des agents LLM selon la qualité, la latence et le coût. En cours." },
-    problem: { en: "Make LLM applications measurable: what an agent run costs, how reliable it is, and which model to use for a given task.", fr: "Rendre les applications LLM mesurables : combien coûte une exécution d'agent, sa fiabilité, et quel modèle utiliser pour une tâche donnée." },
-    approach: {
-      en: ["FastAPI and async SQLAlchemy backend with traces, spans, model registry, benchmarks and evaluation runs.", "Routing service choosing a model under cost, latency and quality constraints.", "Failure detection and reliability analytics, OpenTelemetry and Prometheus configuration.", "React, TypeScript and Recharts dashboard; Docker Compose setup."],
-      fr: ["Backend FastAPI et SQLAlchemy asynchrone avec traces, spans, registre de modèles, benchmarks et évaluations.", "Service de routage choisissant un modèle sous contraintes de coût, de latence et de qualité.", "Détection des échecs et analyses de fiabilité, configuration OpenTelemetry et Prometheus.", "Tableau de bord React, TypeScript et Recharts ; déploiement Docker Compose."]
-    },
-    notes: { en: "In progress. Quality scores used for routing are placeholders to be replaced by measured evaluations.", fr: "En cours. Les scores de qualité utilisés pour le routage sont provisoires et seront remplacés par des évaluations mesurées." },
-    stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "OpenTelemetry", "React", "Docker"],
-    links: { repo: "https://github.com/rajaeelkamili/agent-reliability-platform" },
   },
   {
     id: "lorawan", cats: ["iot"], status: "public", year: "2026",
@@ -485,26 +505,6 @@ window.PROJECTS = [
     galleryWide: true,
     stack: ["Python", "NumPy", "Matplotlib", "Streamlit"],
     links: { repo: "https://github.com/rajaeelkamili/LPWAN-Simulation" },
-  },
-  {
-    id: "iiot-5g", cats: ["iot", "ml"], status: "private", year: "2026",
-    icon: "radio",
-    title: { en: "IIoT over 4G/5G: Simulation, Scheduling and AI Latency Prediction", fr: "IIoT sur 4G/5G : simulation, ordonnancement et prédiction de latence par IA" },
-    org: { en: "Team project, Advanced Mobile Systems module (3 students)", fr: "Projet d'équipe, module Systèmes mobiles avancés (3 étudiantes)" },
-    tag: { en: "A validated network simulator, scheduling experiments and a model that predicts packet latency.", fr: "Un simulateur réseau validé, des expériences d'ordonnancement et un modèle qui prédit la latence des paquets." },
-    problem: { en: "In an industrial IoT network, can packet latency be predicted from load and configuration, how does it differ between LTE-like and 5G-like setups, and how can critical packets (alarms) be protected when traffic arrives in bursts?", fr: "Dans un réseau IoT industriel, peut-on prédire la latence d'un paquet à partir de la charge et de la configuration, comment cela change-t-il entre LTE-like et 5G-like, et comment protéger les paquets critiques (alarmes) quand le trafic arrive en rafales ?" },
-    approach: {
-      en: ["Discrete-event simulator in SimPy: sensors, queue, throughput, jitter, losses, bursts.", "Schedulers compared: FIFO, strict priority, rigid slicing and WFQ.", "Validation of the simulator against the theoretical M/G/1 queue.", "Latency regression and threshold-violation classification for 3GPP-style industrial use cases, tested on unseen runs and unseen bursty traffic.", "95% confidence intervals by bootstrap, sensitivity studies (buffer, throughput, delay, jitter).", "Interactive Streamlit platform with animated queue replay."],
-      fr: ["Simulateur à événements discrets avec SimPy : capteurs, file, débit, gigue, pertes, rafales.", "Ordonnanceurs comparés : FIFO, priorité stricte, slicing rigide et WFQ.", "Validation du simulateur face à la file M/G/1 théorique.", "Régression de la latence et classification des dépassements de seuil pour des cas d'usage industriels de type 3GPP, testées sur des simulations et un trafic en rafales jamais vus.", "Intervalles de confiance à 95 % par bootstrap, études de sensibilité (buffer, débit, délai, gigue).", "Plateforme Streamlit interactive avec rejeu animé de la file."]
-    },
-    results: {
-      en: ["Simulator within 0.20% of the M/G/1 theory on average (max 1.79%).", "Latency prediction: 3.9 ms mean absolute error with Gradient Boosting against 18.4 ms for the baseline, on unseen simulations.", "Priority for critical packets gives statistically significant gains (95% CI): for example, P95 latency down by about 40 ms on LTE-like at high load.", "Honest negative result: for small 60-byte cyclic packets, priority brings almost nothing (P95 gain at most 0.27 ms)."],
-      fr: ["Simulateur à 0,20 % en moyenne de la théorie M/G/1 (maximum 1,79 %).", "Prédiction de la latence : erreur absolue moyenne de 3,9 ms avec Gradient Boosting contre 18,4 ms pour la baseline, sur des simulations jamais vues.", "La priorité pour les paquets critiques apporte des gains statistiquement significatifs (IC 95 %) : par exemple, latence P95 réduite d'environ 40 ms en LTE-like sous forte charge.", "Résultat négatif assumé : pour les petits paquets cycliques de 60 octets, la priorité n'apporte presque rien (gain P95 au maximum 0,27 ms)."]
-    },
-    gallery: ["assets/img/iiot-mg1.webp", "assets/img/iiot-slicing.webp", "assets/img/iiot-latency.webp"],
-    galleryWide: true,
-    notes: { en: "Course project done with two classmates, Houda Riad and Chaimae Bahlaouane. Private repository.", fr: "Projet de module réalisé avec deux camarades, Houda Riad et Chaimae Bahlaoui. Dépôt privé." },
-    stack: ["Python", "SimPy", "scikit-learn", "Gradient Boosting", "Streamlit", "Plotly"],
   },
   {
     id: "ransomware-lab", cats: ["cyber"], status: "private", year: "2025",
