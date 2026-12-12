@@ -50,7 +50,7 @@
     document.title = lang === "fr"
       ? "Rajae Elkamili · Étudiante ingénieure IA/ML · IA agentique & MLOps"
       : "Rajae Elkamili · AI/ML Engineering Student · Agentic AI & MLOps";
-    set("nav", [["about", "about"], ["projects", "projects"], ["experience", "experience"], ["skills", "skills"], ["contact", "contact"]]
+    set("nav", [["about", "about"], ["projects", "projects"], ["lab", "lab"], ["experience", "experience"], ["skills", "skills"], ["contact", "contact"]]
       .map(function (n) { return '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + t.nav[n[1]] + "</a>"; }).join(""));
     $("#lang").textContent = lang === "fr" ? "EN" : "FR";
     var dark = document.documentElement.dataset.theme !== "light";
@@ -79,6 +79,10 @@
     set("p-eyebrow", p.eyebrow.replace(/^(\d+)/, "<b>$1</b>")); set("p-title", p.title); set("p-intro", p.intro);
     set("p-more-t", p.moreTitle); set("p-more", p.moreText); set("p-more-l", p.links.more + " ↗");
     renderFilters(); renderGrid();
+
+    var l = t.lab;
+    set("l-eyebrow", l.eyebrow.replace(/^(\d+)/, "<b>$1</b>")); set("l-title", l.title); set("l-intro", l.intro);
+    demoAnomaly(l.d1); demoQueue(l.d2);
 
     var e = t.exp;
     set("e-eyebrow", e.eyebrow.replace(/^(\d+)/, "<b>$1</b>")); set("e-title", e.title);
@@ -126,7 +130,7 @@
     set("grid", list.length ? list.map(function (p, i) {
       var shot = ""; // cartes uniformes : une icône par projet, les captures restent dans l'étude de cas
       return '<button class="card" data-id="' + p.id + '" style="animation-delay:' + (i * 40) + 'ms" aria-label="' + esc(tx(p.title)) + '">' +
-        '<div class="thumb"><span class="pill ' + p.status + '">' + t.status[p.status] + "</span>" + (p.featured ? '<span class="star">★</span>' : "") + icon(p.icon, 1.3) + shot + "</div>" +
+        '<div class="thumb"><span class="pill ' + p.status + '">' + t.status[p.status] + "</span>" + (p.featured ? '<span class="star">★</span>' : "") + (p.caseStudy ? '<span class="case-badge">' + t.labels.caseStudy + "</span>" : "") + icon(p.icon, 1.3) + shot + "</div>" +
         '<div class="body"><small>' + esc(p.year + (p.org ? " · " + tx(p.org) : "")) + "</small><h3>" + esc(tx(p.title)) + "</h3><p>" + esc(tx(p.tag)) + '</p><div class="tags">' +
         p.stack.slice(0, 4).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") + "</div></div></button>";
     }).join("") : '<p class="none">' + t.none + "</p>");
@@ -150,9 +154,11 @@
         return '<div class="bar-row' + (i === c.hi ? " hi" : "") + '"><span>' + esc(d[0]) + '</span><i><u data-w="' + Math.round(((d[1] - c.min) / span) * 100) + '"></u></i><em>' + d[1].toFixed(1) + "%</em></div>";
       }).join("") + "<small>" + (lang === "fr" ? "L'axe commence à " : "Axis starts at ") + c.min + "%</small></div>";
     }
+    if (p.decisions) h += '<div class="cs"><h4>' + L.decisions + "</h4><ul>" + tx(p.decisions).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     if (p.results) h += "<div><h4>" + L.results + "</h4><ul>" + tx(p.results).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     if (p.gallery) h += "<div><h4>" + L.gallery + '</h4><div class="gal' + (p.galleryWide ? " wide" : "") + '">' + p.gallery.map(function (g) { return '<img loading="lazy" src="' + g + '" alt="' + esc(tx(p.title)) + '">'; }).join("") + "</div></div>";
     h += "<div><h4>" + L.stack + '</h4><div class="tags">' + p.stack.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") + "</div></div>";
+    if (p.next) h += "<div><h4>" + L.next + "</h4><ul>" + tx(p.next).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     if (p.notes) h += '<div class="note">' + esc(tx(p.notes)) + "</div>";
     if (p.links) {
       h += '<div class="links">' + (p.links.repo ? '<a class="btn solid" target="_blank" rel="noreferrer" href="' + p.links.repo + '">' + t.links.repo + " ↗</a>" : "") +
@@ -183,6 +189,75 @@
     }
   });
 
+
+  /* ---------- lab demos ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
+  function gauss(r) { return Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math.PI * r()); }
+  var sigSeed = 7;
+  function ctlRow(id, label, min, max, step, val, fmt) {
+    return '<label for="' + id + '">' + label + '</label><input id="' + id + '" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"><output id="' + id + 'o">' + fmt(val) + "</output>";
+  }
+  var d1 = { thr: 3, win: 30, noise: 1 };
+  function demoAnomaly(T) {
+    var box = $("#demo1"); if (!box) return;
+    box.innerHTML = "<h3>" + T.title + "</h3><p>" + T.text + '</p><svg class="plot" id="p1" viewBox="0 0 520 220" role="img" aria-label="' + esc(T.title) + '"></svg>' +
+      '<div class="ctl">' + ctlRow("d1t", T.thr, 1.5, 6, 0.1, d1.thr, function (v) { return (+v).toFixed(1); }) + ctlRow("d1w", T.win, 10, 80, 5, d1.win, function (v) { return v; }) + ctlRow("d1n", T.noise, 0.5, 2, 0.1, d1.noise, function (v) { return (+v).toFixed(1); }) + "</div>" +
+      '<div class="read" aria-live="polite"><span>' + T.det + ': <b id="r1a"></b></span><span>' + T.fa + ': <b id="r1b"></b></span></div><button class="mini-b" id="d1r">' + T.regen + '</button><p class="disc">' + T.note + "</p>";
+    function draw() {
+      d1.thr = +$("#d1t").value; d1.win = +$("#d1w").value; d1.noise = +$("#d1n").value;
+      $("#d1to").textContent = d1.thr.toFixed(1); $("#d1wo").textContent = d1.win; $("#d1no").textContent = d1.noise.toFixed(1);
+      var r = rng(sigSeed), N = 260, x = [], truth = [], i, faults = [[60, 72], [140, 150], [200, 215]];
+      for (i = 0; i < N; i++) {
+        var f = faults.some(function (q) { return i >= q[0] && i < q[1]; });
+        truth.push(f); x.push(Math.sin(i / 14) * 1.2 + gauss(r) * d1.noise * 0.6 + (f ? 3.2 : 0));
+      }
+      var flag = [], hits = 0, fa = 0, k;
+      for (i = 0; i < N; i++) {
+        var a = Math.max(0, i - d1.win), seg = x.slice(a, i);
+        if (seg.length < 8) { flag.push(false); continue; }
+        var m = seg.reduce(function (u, v) { return u + v; }, 0) / seg.length;
+        var sd = Math.sqrt(seg.reduce(function (u, v) { return u + (v - m) * (v - m); }, 0) / seg.length) || 1e-6;
+        flag.push(Math.abs(x[i] - m) / sd > d1.thr);
+      }
+      faults.forEach(function (q) { for (k = q[0]; k < q[1]; k++) if (flag[k]) { hits++; break; } });
+      for (i = 0; i < N; i++) if (flag[i] && !truth[i]) fa++;
+      var svg = $("#p1"), W = 520, H = 220, mn = -5, mx = 8, X = function (j) { return 10 + (j / (N - 1)) * (W - 20); }, Y = function (v) { return H - 12 - ((v - mn) / (mx - mn)) * (H - 24); };
+      var out = "";
+      faults.forEach(function (q) { out += '<rect class="gt" x="' + X(q[0]) + '" y="6" width="' + (X(q[1]) - X(q[0])) + '" height="' + (H - 18) + '"/>'; });
+      out += '<line class="ax" x1="10" x2="' + (W - 10) + '" y1="' + (H - 12) + '" y2="' + (H - 12) + '"/><polyline class="sig" points="' + x.map(function (v, j) { return X(j).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ") + '"/>';
+      for (i = 0; i < N; i++) if (flag[i]) out += '<circle class="' + (truth[i] ? "hit" : "fa") + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(x[i]).toFixed(1) + '" r="3"/>';
+      out += '<text x="12" y="16">shaded = injected faults · green = detected · orange = false alarm</text>';
+      svg.innerHTML = out;
+      $("#r1a").textContent = hits + " / " + faults.length; $("#r1b").textContent = fa;
+    }
+    ["d1t", "d1w", "d1n"].forEach(function (id) { $("#" + id).oninput = draw; });
+    $("#d1r").onclick = function () { sigSeed = Math.floor(Math.random() * 99999) + 1; draw(); };
+    draw();
+  }
+  var d2 = { rho: 0.7, cv: 1, svc: 2 };
+  function demoQueue(T) {
+    var box = $("#demo2"); if (!box) return;
+    box.innerHTML = "<h3>" + T.title + "</h3><p>" + T.text + '</p><svg class="plot" id="p2" viewBox="0 0 520 220" role="img" aria-label="' + esc(T.title) + '"></svg>' +
+      '<div class="ctl">' + ctlRow("d2r", T.rho, 0.1, 0.95, 0.01, d2.rho, function (v) { return (+v).toFixed(2); }) + ctlRow("d2c", T.cv, 0, 3, 0.1, d2.cv, function (v) { return (+v).toFixed(1); }) + ctlRow("d2s", T.svc, 0.5, 10, 0.5, d2.svc, function (v) { return (+v).toFixed(1); }) + "</div>" +
+      '<div class="read" aria-live="polite"><span>' + T.lat + ': <b id="r2a"></b></span><span>' + T.wait + ': <b id="r2b"></b></span></div><p class="disc">' + T.note + "</p>";
+    function lat(r, cv, s) { return r * s * (1 + cv * cv) / (2 * (1 - r)) + s; }
+    function draw() {
+      d2.rho = +$("#d2r").value; d2.cv = +$("#d2c").value; d2.svc = +$("#d2s").value;
+      $("#d2ro").textContent = d2.rho.toFixed(2); $("#d2co").textContent = d2.cv.toFixed(1); $("#d2so").textContent = d2.svc.toFixed(1);
+      var W = 520, H = 220, ymax = Math.ceil(lat(0.95, d2.cv, d2.svc) / 10) * 10, X = function (r) { return 36 + ((r - 0.05) / 0.9) * (W - 52); }, Y = function (v) { return H - 24 - Math.min(v, ymax) / ymax * (H - 40); };
+      var pts = [], r;
+      for (r = 0.05; r <= 0.951; r += 0.01) pts.push(X(r).toFixed(1) + "," + Y(lat(r, d2.cv, d2.svc)).toFixed(1));
+      var cur = lat(d2.rho, d2.cv, d2.svc);
+      $("#p2").innerHTML = '<line class="ax" x1="36" x2="' + (W - 16) + '" y1="' + (H - 24) + '" y2="' + (H - 24) + '"/><line class="ax" x1="36" x2="36" y1="10" y2="' + (H - 24) + '"/>' +
+        '<polyline class="cur" points="' + pts.join(" ") + '"/><line class="thr" x1="' + X(d2.rho) + '" x2="' + X(d2.rho) + '" y1="10" y2="' + (H - 24) + '"/><circle class="dot" cx="' + X(d2.rho).toFixed(1) + '" cy="' + Y(cur).toFixed(1) + '" r="5"/>' +
+        '<text x="40" y="18">ms</text><text x="' + (W - 60) + '" y="' + (H - 8) + '">load ρ →</text><text x="12" y="' + (H - 22) + '">0</text><text x="4" y="' + (Y(ymax) + 4) + '">' + ymax + "</text>";
+      $("#r2a").textContent = cur.toFixed(1) + " ms"; $("#r2b").textContent = (cur - d2.svc).toFixed(1) + " ms";
+    }
+    ["d2r", "d2c", "d2s"].forEach(function (id) { $("#" + id).oninput = draw; });
+    draw();
+  }
+
   /* ---------- UI wiring ---------- */
   $("#lang").onclick = function () { lang = lang === "fr" ? "en" : "fr"; store.set("lang", lang); render(); };
   $("#theme").onclick = function () {
@@ -203,7 +278,7 @@
     var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
     var cur = "";
-    ["about", "projects", "experience", "skills", "contact"].forEach(function (id) {
+    ["about", "projects", "lab", "experience", "skills", "contact"].forEach(function (id) {
       var el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 140) cur = id;
     });
     $$("#nav a").forEach(function (a) { a.classList.toggle("active", a.dataset.nav === cur); });

@@ -8,11 +8,11 @@ window.SITE = {
 
 window.I18N = {
   en: {
-    nav: { about: "About", projects: "Projects", experience: "Experience", skills: "Skills", contact: "Contact" },
+    nav: { about: "About", projects: "Projects", lab: "Lab", experience: "Experience", skills: "Skills", contact: "Contact" },
     hero: {
       badge: "Open to PFE 2027 · 4 to 6 months from February 2027",
       eyebrow: "AI/ML ENGINEERING STUDENT · ENSA EL JADIDA",
-      title1: "I build intelligent systems",
+      title1: "I build AI systems",
       title2: "that work in the real world.",
       lede: "Final-year engineering student specialised in <strong>agentic AI, RAG and applied machine learning</strong>. At OCP Group I built an agentic co-pilot for industrial operators. I take problems from the notebook to a deployed, tested system.",
       cta1: "See my projects", cta2: "Download CV", cta3: "Contact me",
@@ -55,13 +55,19 @@ window.I18N = {
       none: "No project matches this search.",
       open: "Case study", close: "Close",
       status: { public: "Open source", private: "Private", wip: "In progress" },
-      labels: { problem: "The problem", approach: "What I built", results: "Results", stack: "Stack", gallery: "Screenshots", notes: "Notes" },
+      labels: { problem: "The problem", approach: "What I built", results: "Results", stack: "Stack", gallery: "Screenshots", notes: "Notes", decisions: "Key decisions", next: "Limits and next steps", caseStudy: "Case study" },
       links: { repo: "Source code", demo: "Demo video", more: "More repositories" },
       moreTitle: "Plus the academic labs",
       moreText: "Spring Boot, Hibernate, Spring Security, OAuth2, Docker and Jakarta EE labs are on my GitHub, along with every project above.",
     },
+    lab: {
+      eyebrow: "03 / LAB", title: "Try it yourself",
+      intro: "Two small interactive demos running in your browser. They are simplified, synthetic illustrations of ideas from my projects, not the real project data.",
+      d1: { title: "Anomaly detection on a sensor", text: "A rolling z-score on a noisy signal with injected faults. Move the threshold and see the trade-off between missed faults and false alarms.", thr: "Threshold (σ)", win: "Window", noise: "Noise", regen: "New signal", det: "Faults detected", fa: "False alarms", note: "Lesson from my SKAB study: the threshold choice matters as much as the model." },
+      d2: { title: "Why latency explodes near saturation", text: "Mean latency of an M/G/1 queue (Pollaczek-Khinchine). It is the theory I used to validate my 4G/5G simulator.", rho: "Load ρ", cv: "Service variability (CV)", svc: "Service time (ms)", lat: "Mean latency", wait: "Mean waiting time", note: "Formula: Wq = ρ·E[S]·(1+CV²) / (2·(1−ρ)). Latency = Wq + E[S]." },
+    },
     exp: {
-      eyebrow: "03 / EXPERIENCE",
+      eyebrow: "04 / EXPERIENCE",
       title: "Learning by<br><em>doing the work.</em>",
       items: [
         {
@@ -86,7 +92,7 @@ window.I18N = {
       ],
     },
     skills: {
-      eyebrow: "04 / TOOLKIT",
+      eyebrow: "05 / TOOLKIT",
       title: "What I work with.<br><em>Always learning.</em>",
       groups: [
         ["AI / ML / Deep Learning", ["PyTorch", "TensorFlow/Keras", "scikit-learn", "Pandas", "NumPy", "CNN", "LSTM", "NLP", "BERT", "NER", "Hugging Face Transformers", "Reinforcement learning", "Time series"]],
@@ -106,7 +112,7 @@ window.I18N = {
       learn: ["Anomaly detection on sensor data (autoencoders)", "Whisper-based noise detection for IoT", "Multi-agent orchestration", "LLM fine-tuning"],
     },
     contact: {
-      eyebrow: "05 / CONTACT",
+      eyebrow: "06 / CONTACT",
       title: "Have a problem<br><em>worth solving?</em>",
       text: "I am looking for a 4 to 6-month end-of-studies internship (PFE) starting February 2027, in applied AI, agentic systems or machine learning. Based in El Jadida, Morocco. Open to Morocco and France.",
       copy: "Copy email", copied: "Copied", mail: "Send an email",
@@ -116,12 +122,12 @@ window.I18N = {
   },
 
   fr: {
-    nav: { about: "À propos", projects: "Projets", experience: "Expérience", skills: "Compétences", contact: "Contact" },
+    nav: { about: "À propos", projects: "Projets", lab: "Labo", experience: "Expérience", skills: "Compétences", contact: "Contact" },
     hero: {
       badge: "Disponible pour un PFE 2027 · 4 à 6 mois à partir de février 2027",
       eyebrow: "ÉTUDIANTE EN INGÉNIERIE IA/ML · ENSA EL JADIDA",
-      title1: "Je conçois des systèmes intelligents",
-      title2: "qui fonctionnent dans le monde réel.",
+      title1: "Je conçois des systèmes d'IA",
+      title2: "qui fonctionnent en conditions réelles.",
       lede: "Étudiante ingénieure en dernière année, spécialisée en <strong>IA agentique, RAG et machine learning appliqué</strong>. Chez OCP Group, j'ai construit un co-pilote agentique pour des opérateurs industriels. Je mène les problèmes du notebook jusqu'à un système déployé et testé.",
       cta1: "Voir mes projets", cta2: "Télécharger mon CV", cta3: "Me contacter",
       roles: ["IA agentique", "Systèmes RAG", "Machine learning appliqué", "MLOps", "Produits IA full-stack"],
@@ -163,13 +169,19 @@ window.I18N = {
       none: "Aucun projet ne correspond à cette recherche.",
       open: "Étude de cas", close: "Fermer",
       status: { public: "Open source", private: "Privé", wip: "En cours" },
-      labels: { problem: "Le problème", approach: "Ce que j'ai construit", results: "Résultats", stack: "Stack", gallery: "Captures d'écran", notes: "Notes" },
+      labels: { problem: "Le problème", approach: "Ce que j'ai construit", results: "Résultats", stack: "Stack", gallery: "Captures d'écran", notes: "Notes", decisions: "Décisions clés", next: "Limites et suite", caseStudy: "Étude de cas" },
       links: { repo: "Code source", demo: "Vidéo de démo", more: "Plus de dépôts" },
       moreTitle: "Et les travaux pratiques",
       moreText: "Des TP Spring Boot, Hibernate, Spring Security, OAuth2, Docker et Jakarta EE sont sur mon GitHub, avec tous les projets ci-dessus.",
     },
+    lab: {
+      eyebrow: "03 / LABO", title: "Essaie par toi-même",
+      intro: "Deux petites démos interactives qui tournent dans ton navigateur. Ce sont des illustrations simplifiées et synthétiques d'idées de mes projets, pas les vraies données des projets.",
+      d1: { title: "Détection d'anomalies sur un capteur", text: "Un z-score glissant sur un signal bruité avec des pannes injectées. Déplace le seuil et observe le compromis entre pannes manquées et fausses alarmes.", thr: "Seuil (σ)", win: "Fenêtre", noise: "Bruit", regen: "Nouveau signal", det: "Pannes détectées", fa: "Fausses alarmes", note: "Leçon de mon étude SKAB : le choix du seuil compte autant que le modèle." },
+      d2: { title: "Pourquoi la latence explose près de la saturation", text: "Latence moyenne d'une file M/G/1 (Pollaczek-Khinchine). C'est la théorie qui m'a servi à valider mon simulateur 4G/5G.", rho: "Charge ρ", cv: "Variabilité du service (CV)", svc: "Temps de service (ms)", lat: "Latence moyenne", wait: "Attente moyenne", note: "Formule : Wq = ρ·E[S]·(1+CV²) / (2·(1−ρ)). Latence = Wq + E[S]." },
+    },
     exp: {
-      eyebrow: "03 / EXPÉRIENCE",
+      eyebrow: "04 / EXPÉRIENCE",
       title: "Apprendre en<br><em>faisant le travail.</em>",
       items: [
         {
@@ -194,7 +206,7 @@ window.I18N = {
       ],
     },
     skills: {
-      eyebrow: "04 / OUTILS",
+      eyebrow: "05 / OUTILS",
       title: "Ce avec quoi je travaille.<br><em>Toujours en apprentissage.</em>",
       groups: [
         ["IA / ML / Deep Learning", ["PyTorch", "TensorFlow/Keras", "scikit-learn", "Pandas", "NumPy", "CNN", "LSTM", "NLP", "BERT", "NER", "Hugging Face Transformers", "Reinforcement learning", "Séries temporelles"]],
@@ -214,7 +226,7 @@ window.I18N = {
       learn: ["Détection d'anomalies sur données capteurs (autoencodeurs)", "Détection de bruit IoT avec Whisper", "Orchestration multi-agents", "Fine-tuning de LLM"],
     },
     contact: {
-      eyebrow: "05 / CONTACT",
+      eyebrow: "06 / CONTACT",
       title: "Un problème<br><em>qui mérite d'être résolu ?</em>",
       text: "Je recherche un stage de fin d'études (PFE) de 4 à 6 mois à partir de février 2027, en IA appliquée, systèmes agentiques ou machine learning. Basée à El Jadida, Maroc. Ouverte au Maroc et à la France.",
       copy: "Copier l'email", copied: "Copié", mail: "Envoyer un email",
@@ -261,6 +273,9 @@ window.PROJECTS = [
     gallery: ["assets/img/jfc4-architecture.webp"],
     galleryWide: true,
     notes: { en: "Private internship project, so the code and the internal details are not public.", fr: "Projet de stage privé : le code et les détails internes ne sont pas publics." },
+    caseStudy: true,
+    decisions: { en: ["Run a small local LLM (Qwen2.5 3B via Ollama) instead of an external API, so no sensitive plant data leaves the site.", "Hybrid retrieval (dense + BM25) so exact safety terms and codes are found as well as semantic matches.", "Let the agent choose among tools instead of hard-coding one flow, with guardrails and action traces around it.", "Ship it as a tested service (FastAPI, React, Docker) rather than a notebook."], fr: ["Faire tourner un petit LLM local (Qwen2.5 3B via Ollama) plutôt qu'une API externe, pour qu'aucune donnée sensible ne quitte le site.", "Retrieval hybride (dense + BM25) pour retrouver aussi bien les termes et codes de sécurité exacts que les correspondances sémantiques.", "Laisser l'agent choisir parmi plusieurs outils plutôt que de coder un seul flux, avec garde-fous et traces d'actions autour.", "Livrer un service testé (FastAPI, React, Docker) plutôt qu'un notebook."] },
+    next: { en: ["Private project: code and internal details stay confidential.", "A small local model limits answer quality compared with larger hosted models, which is the price of confidentiality."], fr: ["Projet privé : le code et les détails internes restent confidentiels.", "Un petit modèle local limite la qualité des réponses par rapport aux grands modèles hébergés : c'est le prix de la confidentialité."] },
     stack: ["LangChain", "Qwen2.5", "Ollama", "ChromaDB", "BM25", "FastAPI", "React", "Tailwind", "Docker"],
   },
   {
@@ -278,6 +293,9 @@ window.PROJECTS = [
       fr: ["L'autoencodeur classe le mieux les anomalies (AUROC 0,88) mais déclenche encore beaucoup de fausses alarmes (taux 0,34).", "L'isolation forest et ECOD ne déclenchent aucune alarme au seuil choisi et classent mal (AUROC 0,65 et 0,46).", "Un modèle entraîné une fois sur le fichier normal échoue sur les essais (changement de régime), documenté comme résultat négatif."]
     },
     notes: { en: "Prototype on a water-circulation bench, not an engine bench. Results do not transfer as is. Next: stationary features, adaptive threshold, Docker.", fr: "Prototype sur un banc de circulation d'eau, pas un banc moteur. Les résultats ne se transposent pas tels quels. Suite : variables stationnarisées, seuil adaptatif, Docker." },
+    caseStudy: true,
+    decisions: { en: ["Strict unsupervised protocol: each run is compared to its own first 540 s of normal operation, and no anomaly label is used for training or thresholds.", "Compare three very different detectors (isolation forest, ECOD, PyTorch autoencoder) on the same footing.", "Report event-level metrics and false alarms, not only AUROC.", "Publish the negative result when a model trained once on the normal file fails on the runs."], fr: ["Protocole non supervisé strict : chaque essai est comparé à ses propres 540 premières secondes normales, aucune étiquette d'anomalie n'est utilisée pour l'entraînement ou les seuils.", "Comparer trois détecteurs très différents (isolation forest, ECOD, autoencodeur PyTorch) sur le même terrain.", "Rapporter des métriques par événement et les fausses alarmes, pas seulement l'AUROC.", "Publier le résultat négatif quand un modèle entraîné une fois sur le fichier normal échoue sur les essais."] },
+    next: { en: ["Prototype on a water-circulation bench, so results do not transfer as is to an engine bench.", "Next: stationary features, adaptive threshold, Docker."], fr: ["Prototype sur un banc de circulation d'eau : les résultats ne se transposent pas tels quels à un banc moteur.", "Suite : variables stationnarisées, seuil adaptatif, Docker."] },
     stack: ["Python", "PyTorch", "scikit-learn", "PyOD", "Streamlit", "FastAPI"],
     links: { repo: "https://github.com/rajaeelkamili/sensor-anomaly-skab" },
   },
@@ -299,6 +317,9 @@ window.PROJECTS = [
     gallery: ["assets/img/iiot-mg1.webp", "assets/img/iiot-slicing.webp", "assets/img/iiot-latency.webp"],
     galleryWide: true,
     notes: { en: "Advanced Mobile Systems course project done with two classmates, Houda Riad and Chaimae Bahlaouane. Private repository.", fr: "Projet du module Systèmes mobiles avancés réalisé avec deux camarades, Houda Riad et Chaimae Bahlaoui. Dépôt privé." },
+    caseStudy: true,
+    decisions: { en: ["Validate the simulator against M/G/1 theory before trusting any experiment built on it.", "Compare four schedulers (FIFO, strict priority, rigid slicing, WFQ) under the same bursty traffic.", "Test the latency model on simulations and bursty traffic it never saw during training.", "Use bootstrap 95% confidence intervals so gains are statistically defensible, and report the cases where priority does not help."], fr: ["Valider le simulateur face à la théorie M/G/1 avant de faire confiance à toute expérience construite dessus.", "Comparer quatre ordonnanceurs (FIFO, priorité stricte, slicing rigide, WFQ) sous le même trafic en rafales.", "Tester le modèle de latence sur des simulations et un trafic en rafales jamais vus à l'entraînement.", "Utiliser des intervalles de confiance bootstrap à 95 % pour que les gains soient défendables, et rapporter les cas où la priorité n'aide pas."] },
+    next: { en: ["Results come from simulation, not from a live 4G/5G network.", "Small 60-byte cyclic packets gain almost nothing from priority, which limits the scheduling conclusions."], fr: ["Les résultats viennent de simulations, pas d'un réseau 4G/5G réel.", "Les petits paquets cycliques de 60 octets gagnent presque rien avec la priorité, ce qui limite les conclusions sur l'ordonnancement."] },
     stack: ["Python", "SimPy", "scikit-learn", "Gradient Boosting", "Streamlit", "Plotly"],
   },
   {
