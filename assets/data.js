@@ -380,6 +380,7 @@ window.PROJECTS = [
       en: ["Custom: total control and no framework dependency. LangChain: less code, tested abstractions, faster iteration."],
       fr: ["Custom : contrôle total et aucune dépendance à un framework. LangChain : moins de code, abstractions testées, itération plus rapide."],
     },
+    gallery: ["assets/img/rag-retrieval.webp"],
     stack: ["LangChain", "Ollama", "FAISS", "BM25", "Python"],
     links: { repo: "https://github.com/rajaeelkamili/rag-agentic-langchain" },
   },
