@@ -349,6 +349,7 @@ window.PROJECTS = [
       en: ["Tested example: skills Docker, Machine Learning, PyTorch and RAG detected as matches on a sample offer (score 36.1, short offer text).", "Potential gaps are reported too (for example Kubernetes and Computer Vision on a test offer)."],
       fr: ["Exemple testé : compétences Docker, Machine Learning, PyTorch et RAG détectées sur une offre type (score 36,1, texte d'offre court).", "Les lacunes potentielles sont aussi signalées (par exemple Kubernetes et Computer Vision sur une offre test)."],
     },
+    gallery: ["assets/img/pfe-api.webp"],
     stack: ["LangChain", "Ollama", "FAISS", "BM25", "FastAPI", "scikit-learn"],
     links: { repo: "https://github.com/rajaeelkamili/pfe-search-assistant" },
   },
