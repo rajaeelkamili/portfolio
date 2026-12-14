@@ -42,7 +42,7 @@
   /* dessins de cartes : une scène différente par projet vedette (viewBox 340x160) */
   function bars(heights, x0, step, w, base, hl) {
     return heights.map(function (h, i) {
-      return '<rect class="' + (hl.indexOf(i) >= 0 ? "dot" : "bar") + '" x="' + (x0 + i * step) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="1.5"/>';
+      return '<rect class="' + (hl.indexOf(i) >= 0 ? "dot" : "bc") + '" x="' + (x0 + i * step) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="1.5"/>';
     }).join("");
   }
   var ART = {
@@ -51,11 +51,11 @@
       '<circle class="dot" cx="32" cy="23" r="2.2"/><circle class="bm" cx="41" cy="23" r="2.2"/><circle class="bm" cx="50" cy="23" r="2.2"/>' +
       '<text class="s" x="64" y="26">JFC4 / COPILOT</text>' +
       '<rect class="bx" x="26" y="42" width="54" height="94" rx="6"/>' +
-      '<rect class="bar" x="34" y="50" width="38" height="5" rx="2.5"/><rect class="bar" x="34" y="62" width="26" height="5" rx="2.5"/><rect class="bar" x="34" y="74" width="34" height="5" rx="2.5"/><rect class="bar" x="34" y="86" width="20" height="5" rx="2.5"/><rect class="bar" x="34" y="98" width="30" height="5" rx="2.5"/>' +
+      '<rect class="bc" x="34" y="50" width="38" height="5" rx="2.5"/><rect class="bc" x="34" y="62" width="26" height="5" rx="2.5"/><rect class="bc" x="34" y="74" width="34" height="5" rx="2.5"/><rect class="bc" x="34" y="86" width="20" height="5" rx="2.5"/><rect class="bc" x="34" y="98" width="30" height="5" rx="2.5"/>' +
       '<rect class="bgg" x="90" y="42" width="74" height="20" rx="5"/><text class="k" x="98" y="55">RAG · BM25</text>' +
       '<rect class="bx" x="170" y="42" width="60" height="20" rx="5"/><text class="s" x="178" y="55">HSE</text>' +
       '<rect class="bx" x="236" y="42" width="74" height="20" rx="5"/><text class="s" x="244" y="55">INCIDENT</text>' +
-      '<rect class="bar" x="90" y="74" width="210" height="5" rx="2.5"/><rect class="bar" x="90" y="86" width="172" height="5" rx="2.5"/><rect class="bar" x="90" y="98" width="194" height="5" rx="2.5"/><rect class="bar" x="90" y="110" width="140" height="5" rx="2.5"/>' +
+      '<rect class="bc" x="90" y="74" width="210" height="5" rx="2.5"/><rect class="bc" x="90" y="86" width="172" height="5" rx="2.5"/><rect class="bc" x="90" y="98" width="194" height="5" rx="2.5"/><rect class="bc" x="90" y="110" width="140" height="5" rx="2.5"/>' +
       '<rect class="bgg" x="90" y="124" width="220" height="16" rx="5"/><text class="k" x="98" y="135">GROUNDED ANSWER · GUARDRAILS</text>',
     sensor:
       '<path class="ln" d="M22 124h296"/><path class="ln" d="M22 22v102"/><path class="fl" d="M22 62h296"/>' +
@@ -84,7 +84,7 @@
       '<path class="ln" d="M120 62l22-28M122 100l46-20M118 100l22 24M64 82H58"/>' +
       '<text class="big" x="238" y="86">36.1</text><text class="s" x="240" y="100">SCORE</text><text class="s" x="240" y="116">+ GAPS</text>',
     rag:
-      '<rect class="bx" x="14" y="56" width="60" height="44" rx="7"/><text class="s" x="24" y="74">QUERY</text><rect class="bar" x="24" y="82" width="38" height="5" rx="2.5"/>' +
+      '<rect class="bx" x="14" y="56" width="60" height="44" rx="7"/><text class="s" x="24" y="74">QUERY</text><rect class="bc" x="24" y="82" width="38" height="5" rx="2.5"/>' +
       '<rect class="bgg" x="92" y="56" width="78" height="44" rx="7"/><text class="k" x="102" y="74">HYBRID</text><text class="s" x="102" y="88">CHROMA + BM25</text>' +
       '<rect class="bx" x="188" y="50" width="46" height="14" rx="3"/><rect class="bx" x="188" y="71" width="46" height="14" rx="3"/><rect class="bx" x="188" y="92" width="46" height="14" rx="3"/>' +
       '<rect class="bx" x="252" y="56" width="74" height="44" rx="7"/><text class="s" x="262" y="74">ANSWER</text><text class="k" x="262" y="88">CITED</text>' +
@@ -100,7 +100,7 @@
     sound:
       bars([10, 18, 26, 40, 58, 44, 30, 52, 72, 56, 38, 22, 16, 30, 48, 66, 50, 34, 24, 18, 26, 40, 30, 20], 22, 7, 4, 124, [4, 8, 13, 17]) +
       '<text class="big" x="206" y="76">58</text><text class="u" x="252" y="76">dB</text>' +
-      '<rect class="bar" x="206" y="86" width="102" height="4" rx="2"/><rect class="dot" x="206" y="86" width="62" height="4" rx="2"/>' +
+      '<rect class="bc" x="206" y="86" width="102" height="4" rx="2"/><rect class="dot" x="206" y="86" width="62" height="4" rx="2"/>' +
       '<text class="s" x="206" y="106">RAJAE · 0.91</text><text class="s" x="206" y="122">196 TESTS · 5 CI</text>' +
       '<text class="s" x="318" y="146" text-anchor="end">WHISPER · MFCC/GMM · 16 kHz</text>',
     traffic:
