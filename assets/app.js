@@ -39,6 +39,93 @@
     moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
   };
   function icon(n, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.6) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.grid) + "</svg>"; }
+  /* dessins de cartes : une scène différente par projet vedette (viewBox 340x160) */
+  function bars(heights, x0, step, w, base, hl) {
+    return heights.map(function (h, i) {
+      return '<rect class="' + (hl.indexOf(i) >= 0 ? "dot" : "bar") + '" x="' + (x0 + i * step) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="1.5"/>';
+    }).join("");
+  }
+  var ART = {
+    ocp:
+      '<rect class="bx" x="18" y="12" width="304" height="136" rx="10"/><path class="ln" d="M18 34h304"/>' +
+      '<circle class="dot" cx="32" cy="23" r="2.2"/><circle class="bm" cx="41" cy="23" r="2.2"/><circle class="bm" cx="50" cy="23" r="2.2"/>' +
+      '<text class="s" x="64" y="26">JFC4 / COPILOT</text>' +
+      '<rect class="bx" x="26" y="42" width="54" height="94" rx="6"/>' +
+      '<rect class="bar" x="34" y="50" width="38" height="5" rx="2.5"/><rect class="bar" x="34" y="62" width="26" height="5" rx="2.5"/><rect class="bar" x="34" y="74" width="34" height="5" rx="2.5"/><rect class="bar" x="34" y="86" width="20" height="5" rx="2.5"/><rect class="bar" x="34" y="98" width="30" height="5" rx="2.5"/>' +
+      '<rect class="bgg" x="90" y="42" width="74" height="20" rx="5"/><text class="k" x="98" y="55">RAG · BM25</text>' +
+      '<rect class="bx" x="170" y="42" width="60" height="20" rx="5"/><text class="s" x="178" y="55">HSE</text>' +
+      '<rect class="bx" x="236" y="42" width="74" height="20" rx="5"/><text class="s" x="244" y="55">INCIDENT</text>' +
+      '<rect class="bar" x="90" y="74" width="210" height="5" rx="2.5"/><rect class="bar" x="90" y="86" width="172" height="5" rx="2.5"/><rect class="bar" x="90" y="98" width="194" height="5" rx="2.5"/><rect class="bar" x="90" y="110" width="140" height="5" rx="2.5"/>' +
+      '<rect class="bgg" x="90" y="124" width="220" height="16" rx="5"/><text class="k" x="98" y="135">GROUNDED ANSWER · GUARDRAILS</text>',
+    sensor:
+      '<path class="ln" d="M22 124h296"/><path class="ln" d="M22 22v102"/><path class="fl" d="M22 62h296"/>' +
+      '<text class="k" x="272" y="56">3σ</text>' +
+      '<polyline class="sig" points="22,106 42,100 62,108 82,97 102,104 122,99 142,106 162,98 182,103 202,100 216,38 230,102 250,105 270,98 290,106 310,100"/>' +
+      '<circle class="dot" cx="216" cy="38" r="3.4"/>' +
+      '<rect class="bx" x="218" y="14" width="100" height="50" rx="8"/>' +
+      '<text class="s" x="228" y="29">AUROC</text><text class="big" x="226" y="56">0.88</text>' +
+      '<text class="s" x="22" y="146">SKAB · 8 SENSORS · 16 RUNS</text>' +
+      '<text class="s" x="318" y="146" text-anchor="end">FP 34 %</text>',
+    network:
+      '<text class="s" x="22" y="30">P95 LATENCY</text>' +
+      '<path class="ln" d="M24 128h190"/>' +
+      '<rect class="bm" x="46" y="58" width="34" height="70" rx="4"/><rect class="bgg" x="100" y="108" width="34" height="20" rx="4"/>' +
+      '<text class="s" x="46" y="146">BASE</text><text class="s" x="100" y="146">GBM</text>' +
+      '<text class="s" x="46" y="50">18.4 ms</text><text class="k" x="100" y="100">3.9 ms</text>' +
+      '<text class="big" x="222" y="74">−79 %</text><text class="s" x="224" y="90">MAE · GBM</text>' +
+      '<text class="s" x="222" y="114">M/G/1 · 0.20 %</text><text class="s" x="222" y="128">P95 −40 ms · LTE</text>',
+    search:
+      '<circle class="bx" cx="94" cy="82" r="30"/>' +
+      '<text class="t" x="94" y="80" text-anchor="middle">PFE</text><text class="s" x="94" y="94" text-anchor="middle">FINDER</text>' +
+      '<rect class="bx" x="140" y="14" width="66" height="20" rx="10"/><text class="s" x="150" y="27">PROFILE</text>' +
+      '<rect class="bgg" x="166" y="72" width="52" height="20" rx="10"/><text class="k" x="175" y="85">MATCH</text>' +
+      '<rect class="bx" x="138" y="126" width="54" height="20" rx="10"/><text class="s" x="148" y="139">DRAFT</text>' +
+      '<rect class="bx" x="16" y="72" width="42" height="20" rx="10"/><text class="s" x="25" y="85">RAG</text>' +
+      '<path class="ln" d="M120 62l22-28M122 100l46-20M118 100l22 24M64 82H58"/>' +
+      '<text class="big" x="238" y="86">36.1</text><text class="s" x="240" y="100">SCORE</text><text class="s" x="240" y="116">+ GAPS</text>',
+    rag:
+      '<rect class="bx" x="14" y="56" width="60" height="44" rx="7"/><text class="s" x="24" y="74">QUERY</text><rect class="bar" x="24" y="82" width="38" height="5" rx="2.5"/>' +
+      '<rect class="bgg" x="92" y="56" width="78" height="44" rx="7"/><text class="k" x="102" y="74">HYBRID</text><text class="s" x="102" y="88">CHROMA + BM25</text>' +
+      '<rect class="bx" x="188" y="50" width="46" height="14" rx="3"/><rect class="bx" x="188" y="71" width="46" height="14" rx="3"/><rect class="bx" x="188" y="92" width="46" height="14" rx="3"/>' +
+      '<rect class="bx" x="252" y="56" width="74" height="44" rx="7"/><text class="s" x="262" y="74">ANSWER</text><text class="k" x="262" y="88">CITED</text>' +
+      '<path class="fl" d="M74 78h18M170 78h18M234 78h18"/>' +
+      '<text class="s" x="14" y="146">TOP-K · RERANK · NO FRAMEWORK DEPENDENCY</text>',
+    mlops:
+      '<rect class="bx" x="16" y="56" width="62" height="48" rx="7"/><text class="s" x="25" y="76">TRAIN</text><text class="k" x="25" y="92">3 RUNS</text>' +
+      '<rect class="bgg" x="94" y="56" width="66" height="48" rx="7"/><text class="s" x="103" y="76">MLFLOW</text><text class="k" x="103" y="92">RUN_ID</text>' +
+      '<rect class="bx" x="176" y="56" width="66" height="48" rx="7"/><text class="s" x="185" y="76">FASTAPI</text><text class="k" x="185" y="92">/predict</text>' +
+      '<rect class="bx" x="258" y="56" width="66" height="48" rx="7"/><text class="s" x="267" y="76">DOCKER</text><text class="k" x="267" y="92">IMAGE</text>' +
+      '<path class="fl" d="M78 80h16M160 80h16M242 80h16"/>' +
+      '<text class="s" x="16" y="146">98.3 % TEST · RUN 3 DEPLOYED</text>',
+    sound:
+      bars([10, 18, 26, 40, 58, 44, 30, 52, 72, 56, 38, 22, 16, 30, 48, 66, 50, 34, 24, 18, 26, 40, 30, 20], 22, 7, 4, 124, [4, 8, 13, 17]) +
+      '<text class="big" x="206" y="76">58</text><text class="u" x="252" y="76">dB</text>' +
+      '<rect class="bar" x="206" y="86" width="102" height="4" rx="2"/><rect class="dot" x="206" y="86" width="62" height="4" rx="2"/>' +
+      '<text class="s" x="206" y="106">RAJAE · 0.91</text><text class="s" x="206" y="122">196 TESTS · 5 CI</text>' +
+      '<text class="s" x="318" y="146" text-anchor="end">WHISPER · MFCC/GMM · 16 kHz</text>',
+    traffic:
+      '<rect class="bx" x="22" y="30" width="34" height="86" rx="8"/><rect class="bx" x="70" y="30" width="34" height="86" rx="8"/>' +
+      '<circle class="r" cx="39" cy="48" r="6.5"/><circle class="amber dim" cx="39" cy="70" r="6.5"/><circle class="g dim" cx="39" cy="92" r="6.5"/>' +
+      '<circle class="r dim" cx="87" cy="48" r="6.5"/><circle class="amber dim" cx="87" cy="70" r="6.5"/><circle class="g" cx="87" cy="92" r="6.5"/>' +
+      '<text class="s" x="22" y="132">AXE 1</text><text class="s" x="70" y="132">AXE 2</text>' +
+      '<rect class="bm" x="124" y="44" width="58" height="7" rx="3.5"/><text class="s" x="188" y="51">6</text>' +
+      '<rect class="bm" x="124" y="60" width="34" height="7" rx="3.5"/><text class="s" x="164" y="67">3</text>' +
+      '<rect class="bm" x="124" y="76" width="46" height="7" rx="3.5"/><text class="s" x="176" y="83">5</text>' +
+      '<rect class="bm" x="124" y="92" width="20" height="7" rx="3.5"/><text class="s" x="150" y="99">2</text>' +
+      '<text class="big" x="226" y="72">10.1</text><text class="u" x="294" y="72">s</text>' +
+      '<text class="s" x="228" y="88">AVG WAIT</text><text class="k" x="228" y="106">−10 % · FIXED</text>' +
+      '<text class="s" x="226" y="122">100 EP · γ 0.95</text>',
+    pitch:
+      '<rect class="bx" x="20" y="20" width="82" height="112" rx="10"/>' +
+      '<rect class="bgg" x="28" y="28" width="66" height="18" rx="4"/><text class="k" x="36" y="40">MATCH</text>' +
+      '<rect class="bm" x="28" y="54" width="50" height="5" rx="2.5"/><rect class="bm" x="28" y="64" width="38" height="5" rx="2.5"/><rect class="bm" x="28" y="74" width="44" height="5" rx="2.5"/>' +
+      '<rect class="bx" x="28" y="86" width="30" height="16" rx="4"/><rect class="bx" x="64" y="86" width="30" height="16" rx="4"/>' +
+      '<text class="s" x="28" y="120">5v5 · JWT</text>' +
+      '<rect class="bx" x="126" y="32" width="190" height="94" rx="5"/><path class="ln" d="M221 32v94"/><circle class="ln" cx="221" cy="79" r="17"/>' +
+      '<circle class="dot" cx="150" cy="56" r="3.5"/><circle class="dot" cx="164" cy="94" r="3.5"/><circle class="dot" cx="188" cy="68" r="3.5"/>' +
+      '<circle class="bm" cx="256" cy="58" r="3.5"/><circle class="bm" cx="272" cy="96" r="3.5"/><circle class="bm" cx="292" cy="70" r="3.5"/>' +
+      '<text class="s" x="126" y="146">TECHKILA · EXPRESS 5 + MONGO</text>',
+  };
   function tx(o) { return o && typeof o === "object" && !Array.isArray(o) && ("en" in o || "fr" in o) ? o[lang] || o.en : o; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function set(id, html) { var e = document.getElementById(id); if (e) e.innerHTML = html; }
@@ -60,6 +147,8 @@
     set("h-lede", t.hero.lede); set("h-c1", t.hero.cta1 + " ↓"); set("h-c2", t.hero.cta2); set("h-c3", t.hero.cta3);
     $("#h-c2").href = S.cv[lang]; $("#c-cv").href = S.cv[lang];
     set("fig-cap", lang === "fr" ? "Projet privé : architecture présentée à haut niveau." : "Private project: architecture shown at a high level.");
+    set("h-meta", (t.hero.meta || []).map(function (m) { return "<span>" + m + "</span>"; }).join(""));
+    set("h-scroll", t.hero.scroll || "");
 
     var counts = [P.length].concat(t.stats.slice(1).map(function (s) { return s.n; }));
     set("stats", t.stats.map(function (s, i) {
@@ -128,10 +217,21 @@
   function renderGrid() {
     var t = D[lang].projects, list = visible();
     set("grid", list.length ? list.map(function (p, i) {
-      var shot = ""; // cartes uniformes : une icône par projet, les captures restent dans l'étude de cas
+      var art = p.art && ART[p.art];
+      var visual = art
+        ? '<div class="art"><svg class="scene" viewBox="0 0 340 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + art + "</svg></div>"
+        : icon(p.icon, 1.3);
+      var head = p.num
+        ? '<div class="kind"><b>' + esc(p.num) + "</b>" + esc(tx(p.kind)) + '<i class="st ' + p.status + '">' + t.status[p.status] + "</i></div>"
+        : "<small>" + esc(p.year + (p.org ? " · " + tx(p.org) : "")) + "</small>";
+      var badges = art
+        ? ""
+        : '<div class="badges"><span class="pill ' + p.status + '">' + t.status[p.status] + "</span>" + (p.caseStudy ? '<span class="case-badge">' + t.labels.caseStudy + "</span>" : "") + "</div>" + (p.featured ? '<span class="star">★</span>' : "");
       return '<button class="card" data-id="' + p.id + '" style="animation-delay:' + (i * 40) + 'ms" aria-label="' + esc(tx(p.title)) + '">' +
-        '<div class="thumb"><span class="pill ' + p.status + '">' + t.status[p.status] + "</span>" + (p.featured ? '<span class="star">★</span>' : "") + (p.caseStudy ? '<span class="case-badge">' + t.labels.caseStudy + "</span>" : "") + icon(p.icon, 1.3) + shot + "</div>" +
-        '<div class="body"><small>' + esc(p.year + (p.org ? " · " + tx(p.org) : "")) + "</small><h3>" + esc(tx(p.title)) + "</h3><p>" + esc(tx(p.tag)) + '</p><div class="tags">' +
+        '<div class="thumb' + (art ? " has-art" : "") + '">' + badges + visual + "</div>" +
+        '<div class="body">' + head + "<h3>" + esc(tx(p.title)) + "</h3><p>" + esc(tx(p.tag)) + "</p>" +
+        (p.metric ? '<div class="metric">' + esc(tx(p.metric)) + "</div>" : "") +
+        '<div class="tags">' +
         p.stack.slice(0, 4).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") + "</div></div></button>";
     }).join("") : '<p class="none">' + t.none + "</p>");
     $$("#grid .card").forEach(function (b) { b.onclick = function () { openProject(b.dataset.id); }; });

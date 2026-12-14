@@ -17,6 +17,8 @@ window.I18N = {
       lede: "Final-year engineering student specialised in <strong>agentic AI, RAG and applied machine learning</strong>. At OCP Group I built an agentic co-pilot for industrial operators. I take problems from the notebook to a deployed, tested system.",
       cta1: "See my projects", cta2: "Download CV", cta3: "Contact me",
       roles: ["Agentic AI", "RAG systems", "Applied machine learning", "MLOps", "Full-stack AI products"],
+      meta: ["33°14′ N · 8°30′ W", "El Jadida, Morocco", "AI × ML × software"],
+      scroll: "Scroll to explore",
     },
     stats: [
       { n: 26, s: "", l: "projects built" },
@@ -131,6 +133,8 @@ window.I18N = {
       lede: "Étudiante ingénieure en dernière année, spécialisée en <strong>IA agentique, RAG et machine learning appliqué</strong>. Chez OCP Group, j'ai construit un co-pilote agentique pour des opérateurs industriels. Je mène les problèmes du notebook jusqu'à un système déployé et testé.",
       cta1: "Voir mes projets", cta2: "Télécharger mon CV", cta3: "Me contacter",
       roles: ["IA agentique", "Systèmes RAG", "Machine learning appliqué", "MLOps", "Produits IA full-stack"],
+      meta: ["33°14′ N · 8°30′ O", "El Jadida, Maroc", "IA × ML × logiciel"],
+      scroll: "Défiler pour explorer",
     },
     stats: [
       { n: 26, s: "", l: "projets réalisés" },
@@ -240,6 +244,9 @@ window.I18N = {
 window.PROJECTS = [
   {
     id: "jfc4-copilot", cats: ["agentic", "ml"], status: "private", year: "2026", featured: true,
+    num: "01", art: "ocp",
+    kind: { en: "Industrial agentic AI", fr: "IA agentique industrielle" },
+    metric: { en: "Hybrid RAG · 3 operator tools · regression suite", fr: "RAG hybride · 3 outils métier · tests de régression" },
     icon: "agent",
     title: { en: "Agentic Co-pilot for Industrial Operators", fr: "Co-pilote agentique pour opérateurs industriels" },
     org: "OCP Group, internship",
@@ -280,6 +287,9 @@ window.PROJECTS = [
   },
   {
     id: "anomaly-prototype", cats: ["ml", "iot"], status: "public", year: "2026", featured: true,
+    num: "02", art: "sensor",
+    kind: { en: "Industrial ML", fr: "ML industriel" },
+    metric: { en: "AUROC 0.88 · 34% false alarms", fr: "AUROC 0,88 · 34 % de fausses alarmes" },
     icon: "wave",
     title: { en: "Sensor Anomaly Detection on a Test Bench (SKAB)", fr: "Détection d'anomalies capteurs sur banc d'essai (SKAB)" },
     tag: { en: "Unsupervised detection on 8 sensors: isolation forest, ECOD and a PyTorch autoencoder, with dashboard and API.", fr: "Détection non supervisée sur 8 capteurs : isolation forest, ECOD et autoencodeur PyTorch, avec tableau de bord et API." },
@@ -301,6 +311,9 @@ window.PROJECTS = [
   },
   {
     id: "iiot-5g", cats: ["iot", "ml"], status: "private", year: "2026", featured: true,
+    num: "03", art: "network",
+    kind: { en: "Network simulation", fr: "Simulation réseau" },
+    metric: { en: "3.9 ms MAE vs 18.4 ms baseline", fr: "3,9 ms d'erreur contre 18,4 ms" },
     icon: "radio",
     title: { en: "IIoT over 4G/5G: Simulation, Scheduling and AI Latency Prediction", fr: "IIoT sur 4G/5G : simulation, ordonnancement et prédiction de latence par IA" },
     org: { en: "Team project (3 students)", fr: "Projet d'équipe (3 étudiantes)" },
@@ -324,6 +337,9 @@ window.PROJECTS = [
   },
   {
     id: "pfe-search-assistant", cats: ["agentic"], status: "public", year: "2026", featured: true,
+    num: "04", art: "search",
+    kind: { en: "Agentic tooling", fr: "Outillage agentique" },
+    metric: { en: "Offer match · score 36.1 · skill gaps", fr: "Matching d'offres · score 36,1 · lacunes" },
     icon: "target",
     title: { en: "PFE Search Assistant", fr: "PFE Search Assistant" },
     tag: { en: "An agent that scores internship offers against my profile and writes cover letters citing my real projects.", fr: "Un agent qui évalue des offres de stage par rapport à mon profil et rédige des lettres citant mes vrais projets." },
@@ -355,6 +371,9 @@ window.PROJECTS = [
   },
   {
     id: "rag-agentic-langchain", cats: ["agentic"], status: "public", year: "2026", featured: true,
+    num: "05", art: "rag",
+    kind: { en: "RAG & agents", fr: "RAG & agents" },
+    metric: { en: "Hybrid retrieval · custom vs LangChain", fr: "Récupération hybride · maison vs LangChain" },
     icon: "search",
     title: { en: "RAG & Agentic AI with LangChain", fr: "RAG & IA agentique avec LangChain" },
     tag: { en: "The co-pilot architecture rebuilt with LangChain, with a custom vs framework comparison.", fr: "L'architecture du co-pilote reconstruite avec LangChain, avec une comparaison custom vs framework." },
@@ -386,6 +405,9 @@ window.PROJECTS = [
   },
   {
     id: "mlops-digits", cats: ["ml"], status: "public", year: "2026", featured: true,
+    num: "06", art: "mlops",
+    kind: { en: "MLOps", fr: "MLOps" },
+    metric: { en: "98.3% test accuracy · run 3 deployed", fr: "98,3 % d'accuracy · run 3 déployé" },
     icon: "pipeline",
     title: { en: "MLOps: from Notebook to Deployed Model", fr: "MLOps : du notebook au modèle déployé" },
     tag: { en: "Experiment tracking with MLflow, serving with FastAPI, containerisation with Docker.", fr: "Suivi d'expériences avec MLflow, serving avec FastAPI, conteneurisation avec Docker." },
@@ -505,6 +527,9 @@ window.PROJECTS = [
   },
   {
     id: "soundscope", cats: ["iot", "ml"], status: "private", year: "2026", featured: true,
+    num: "07", art: "sound",
+    kind: { en: "Real-time audio AI", fr: "IA audio temps réel" },
+    metric: { en: "196 tests · 5 CI jobs", fr: "196 tests · 5 jobs CI" },
     icon: "mic",
     title: { en: "SoundScope: Real-Time Classroom Audio Analytics", fr: "SoundScope : analyse audio de classe en temps réel" },
     org: { en: "Team project (4 students)", fr: "Projet d'équipe (4 étudiantes)" },
@@ -583,6 +608,9 @@ window.PROJECTS = [
   },
   {
     id: "traffic-dqn", cats: ["iot", "ml"], status: "public", year: "2026", featured: true,
+    num: "08", art: "traffic",
+    kind: { en: "Smart mobility", fr: "Mobilité intelligente" },
+    metric: { en: "10.1 s vs 11.2 s fixed cycle", fr: "10,1 s contre 11,2 s en cycle fixe" },
     icon: "network",
     title: { en: "Adaptive Traffic Light: ESP32, SUMO and a Double DQN", fr: "Feu rouge adaptatif : ESP32, SUMO et Double DQN" },
     org: { en: "Team project (4 students)", fr: "Projet d'équipe (4 étudiantes)" },
@@ -717,6 +745,9 @@ window.PROJECTS = [
   },
   {
     id: "yallah-nl3bo", cats: ["mobile", "fullstack"], status: "public", year: "2025", featured: true,
+    num: "09", art: "pitch",
+    kind: { en: "Mobile product", fr: "Produit mobile" },
+    metric: { en: "5-a-side · JWT · Express 5 + MongoDB", fr: "Foot à 5 · JWT · Express 5 + MongoDB" },
     icon: "ball",
     title: { en: "Yallah Nl3bo: Football Match Organiser", fr: "Yallah Nl3bo : organisateur de matchs de foot" },
     tag: { en: "Mobile app to organise amateur 5-a-side matches in Morocco, with a Node.js and MongoDB backend.", fr: "Application mobile pour organiser des matchs de foot amateur au Maroc, avec backend Node.js et MongoDB." },
