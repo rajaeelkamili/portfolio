@@ -526,7 +526,7 @@ window.PROJECTS = [
     links: { repo: "https://github.com/rajaeelkamili/titanic-survival-classifier" },
   },
   {
-    id: "soundscope", cats: ["iot", "ml"], status: "private", year: "2026", featured: true,
+    id: "soundscope", cats: ["iot", "ml"], status: "public", year: "2026", featured: true,
     num: "07", art: "sound",
     kind: { en: "Real-time audio AI", fr: "IA audio temps réel" },
     metric: { en: "196 tests · 5 CI jobs", fr: "196 tests · 5 jobs CI" },
@@ -603,8 +603,9 @@ window.PROJECTS = [
         "Les profils vocaux doivent être réenregistrés sur la machine de démonstration avec le moteur neuronal pour gagner en précision.",
       ],
     },
-    notes: { en: "Academic project with three classmates (Rajae, Houda, Ibtissam, Safaa). Private repository.", fr: "Projet académique réalisé avec trois camarades (Rajae, Houda, Ibtissam, Safaa). Dépôt privé." },
+    notes: { en: "Academic project with three classmates (Rajae, Houda, Ibtissam, Safaa). Public repository.", fr: "Projet académique réalisé avec trois camarades (Rajae, Houda, Ibtissam, Safaa). Dépôt public." },
     stack: ["Whisper", "Speaker ID (GMM)", "FastAPI", "React", "WebSocket", "Android", "Vosk", "Python"],
+    links: { repo: "https://github.com/rajaeelkamili/detection-bruit" },
   },
   {
     id: "traffic-dqn", cats: ["iot", "ml"], status: "public", year: "2026", featured: true,
