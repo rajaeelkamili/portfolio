@@ -7,7 +7,7 @@ Static portfolio (HTML, CSS, vanilla JavaScript), served by GitHub Pages at http
 - 26 projects with filters, search and a case study for each (problem, what I built, results, stack, links, screenshots)
 - Nine featured projects with their own numbered SVG scene, category label and key metric
 - Results charts for the MLOps and sentiment-analysis projects
-- Experience, skills, 13 certifications linked to Credly badges, contact, downloadable CV
+- Experience, skills, 14 certifications linked to Credly badges, contact, downloadable CV
 - Responsive, keyboard accessible, respects reduced-motion
 
 ## Structure

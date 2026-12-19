@@ -23,7 +23,7 @@ window.I18N = {
     stats: [
       { n: 26, s: "", l: "projects built" },
       { n: 2, s: "", l: "industrial internships" },
-      { n: 13, s: "", l: "AWS, Google Cloud & Cisco certifications" },
+      { n: 14, s: "", l: "AWS, Google Cloud & Cisco certifications" },
       { n: 3, s: "", l: "languages spoken" },
     ],
     about: {
@@ -118,7 +118,8 @@ window.I18N = {
         ["Google Cloud", "Cloud Security Fundamentals", "https://www.credly.com/badges/cb577b01-4027-4e31-95fe-8666b13a729f"],
         ["Cisco", "Introduction to Modern AI", "https://www.credly.com/badges/67b9f252-ebd3-4a4e-a790-48758e591366"],
         ["Cisco", "HTML Essentials", "https://www.credly.com/badges/9cc93431-8998-47db-8b70-a66985c60dfe"],
-        ["Cisco", "Introduction to Cybersecurity"],
+        ["Cisco", "Introduction to Cybersecurity", "https://www.credly.com/badges/f2cf0519-333f-4857-a298-9397e74c34d5"],
+        ["Cisco", "Computer Hardware Basics", "https://www.credly.com/badges/5c3dc31b-393a-480e-9388-2747a5ad63d6"],
       ],
       learnTitle: "Currently exploring",
       learn: ["Anomaly detection on sensor data (autoencoders)", "Speaker diarisation for overlapping speech", "Multi-agent orchestration", "LLM fine-tuning"],
@@ -149,7 +150,7 @@ window.I18N = {
     stats: [
       { n: 26, s: "", l: "projets réalisés" },
       { n: 2, s: "", l: "stages en milieu industriel" },
-      { n: 13, s: "", l: "certifications AWS, Google Cloud et Cisco" },
+      { n: 14, s: "", l: "certifications AWS, Google Cloud et Cisco" },
       { n: 3, s: "", l: "langues parlées" },
     ],
     about: {
@@ -244,7 +245,8 @@ window.I18N = {
         ["Google Cloud", "Cloud Security Fundamentals", "https://www.credly.com/badges/cb577b01-4027-4e31-95fe-8666b13a729f"],
         ["Cisco", "Introduction to Modern AI", "https://www.credly.com/badges/67b9f252-ebd3-4a4e-a790-48758e591366"],
         ["Cisco", "HTML Essentials", "https://www.credly.com/badges/9cc93431-8998-47db-8b70-a66985c60dfe"],
-        ["Cisco", "Introduction to Cybersecurity"],
+        ["Cisco", "Introduction to Cybersecurity", "https://www.credly.com/badges/f2cf0519-333f-4857-a298-9397e74c34d5"],
+        ["Cisco", "Computer Hardware Basics", "https://www.credly.com/badges/5c3dc31b-393a-480e-9388-2747a5ad63d6"],
       ],
       learnTitle: "En cours d'exploration",
       learn: ["Détection d'anomalies sur données capteurs (autoencodeurs)", "Diarisation des locuteurs qui se chevauchent", "Orchestration multi-agents", "Fine-tuning de LLM"],
