@@ -184,7 +184,10 @@
     set("s-eyebrow", s.eyebrow.replace(/^(\d+)/, "<b>$1</b>")); set("s-title", s.title);
     set("sk", s.groups.map(function (g) { return '<div class="grp reveal"><h3>' + g[0] + '</h3><div class="tags">' + g[1].map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div></div>"; }).join(""));
     set("s-cert-t", s.certTitle); set("s-learn-t", s.learnTitle);
-    set("certs", s.certs.map(function (c) { return '<div class="cert"><b>' + c[0] + "</b><span>" + c[1] + "</span></div>"; }).join(""));
+    set("certs", s.certs.map(function (c) {
+      var inner = "<b>" + c[0] + "</b><span>" + c[1] + "</span>";
+      return c[2] ? '<a class="cert" href="' + c[2] + '" target="_blank" rel="noopener">' + inner + "</a>" : '<div class="cert">' + inner + "</div>";
+    }).join(""));
     set("learn", s.learn.map(function (x) { return "<li>" + x + "</li>"; }).join(""));
 
     var c = t.contact;
