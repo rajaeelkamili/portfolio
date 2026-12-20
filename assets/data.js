@@ -266,6 +266,7 @@ window.I18N = {
 window.PROJECTS = [
   {
     id: "terramind-ai", cats: ["ml", "fullstack"], status: "private", year: "2026", featured: true,
+    art: "terramind",
     icon: "grid",
     title: { en: "TerraMind AI: Environmental Risk Intelligence for Morocco", fr: "TerraMind AI : intelligence des risques environnementaux au Maroc" },
     tag: { en: "Satellite, climate and terrain data fused to study flood, drought, fire and land degradation, with honest, spatially validated results.", fr: "Imagerie satellite, climat et relief fusionnés pour étudier inondation, sécheresse, incendie et dégradation des terres, avec des résultats validés spatialement." },
@@ -478,6 +479,7 @@ window.PROJECTS = [
   },
   {
     id: "nexus-twin", cats: ["iot", "ml"], status: "wip", year: "2026",
+    art: "nexus",
     icon: "factory",
     title: { en: "NEXUS: Industrial Digital Twin", fr: "NEXUS : jumeau numérique industriel" },
     tag: { en: "Platform skeleton for monitoring equipment, detecting anomalies and estimating remaining useful life. In progress.", fr: "Squelette de plateforme pour surveiller des équipements, détecter des anomalies et estimer la durée de vie restante. En cours." },
@@ -492,6 +494,7 @@ window.PROJECTS = [
   },
   {
     id: "agentforge", cats: ["agentic"], status: "wip", year: "2026",
+    art: "forge",
     icon: "workflow",
     title: { en: "AgentForge: Multi-Agent Engineering Pipeline", fr: "AgentForge : pipeline d'agents d'ingénierie logicielle" },
     tag: { en: "A multi-agent pipeline that turns a written requirement into code, tests and deployment files. In progress.", fr: "Un pipeline multi-agents qui transforme un besoin écrit en code, tests et fichiers de déploiement. En cours." },
@@ -506,6 +509,7 @@ window.PROJECTS = [
   },
   {
     id: "agent-reliability", cats: ["agentic", "ml"], status: "wip", year: "2026",
+    art: "reliability",
     icon: "pipeline",
     title: { en: "Agent Reliability and Cost Platform", fr: "Plateforme de fiabilité et de coût pour agents IA" },
     tag: { en: "A platform to trace, evaluate and route LLM agents by quality, latency and cost. In progress.", fr: "Une plateforme pour tracer, évaluer et router des agents LLM selon la qualité, la latence et le coût. En cours." },
@@ -520,6 +524,7 @@ window.PROJECTS = [
   },
   {
     id: "sentiment-lstm", cats: ["ml"], status: "public", year: "2026",
+    art: "sentiment",
     icon: "text",
     title: { en: "Sentiment Analysis with a Bidirectional LSTM", fr: "Analyse de sentiment avec un LSTM bidirectionnel" },
     tag: { en: "IMDB reviews, with a documented path from underfitting to overfitting to an honest result.", fr: "Critiques IMDB, avec un parcours documenté du sous-apprentissage au surapprentissage jusqu'à un résultat honnête." },
@@ -535,6 +540,7 @@ window.PROJECTS = [
   },
   {
     id: "pneumonia", cats: ["ml", "agentic"], status: "public", year: "2026",
+    art: "pneumonia",
     icon: "xray",
     title: { en: "Pneumonia Detection from Chest X-rays", fr: "Détection de pneumonie par radiographie" },
     org: { en: "Team project (SHIR Team)", fr: "Projet d'équipe (SHIR Team)" },
@@ -549,6 +555,7 @@ window.PROJECTS = [
   },
   {
     id: "digits-cnn", cats: ["ml"], status: "public", year: "2026",
+    art: "digits",
     icon: "grid",
     title: { en: "Digits CNN from Scratch", fr: "CNN de chiffres from scratch" },
     tag: { en: "Convolutional network in PyTorch, 96.4% test accuracy (fixed seed).", fr: "Réseau convolutif en PyTorch, 96,4 % d'accuracy en test (graine fixe)." },
@@ -560,6 +567,7 @@ window.PROJECTS = [
   },
   {
     id: "titanic", cats: ["ml"], status: "public", year: "2026",
+    art: "titanic",
     icon: "ship",
     title: { en: "Titanic Survival Classifier", fr: "Classifieur de survie du Titanic" },
     tag: { en: "The full supervised ML workflow: cleaning, encoding, stratified evaluation.", fr: "Le workflow complet du ML supervisé : nettoyage, encodage, évaluation stratifiée." },
@@ -738,6 +746,7 @@ window.PROJECTS = [
   },
   {
     id: "lorawan", cats: ["iot"], status: "public", year: "2026",
+    art: "lora",
     icon: "radio",
     title: { en: "LoRaWAN & LPWAN Network Simulation", fr: "Simulation de réseaux LoRaWAN et LPWAN" },
     org: { en: "Team project, group G9 (4 students)", fr: "Projet d'équipe, groupe G9 (4 étudiantes)" },
@@ -754,6 +763,7 @@ window.PROJECTS = [
   },
   {
     id: "ransomware-lab", cats: ["cyber"], status: "private", year: "2025",
+    art: "ransom",
     icon: "shield",
     title: { en: "Ransomware Study and Attack Simulation Lab", fr: "Étude des ransomwares et lab de simulation d'attaque" },
     org: "SONASID, internship (Stage I)",
@@ -774,6 +784,7 @@ window.PROJECTS = [
   },
   {
     id: "dms", cats: ["iot", "fullstack"], status: "private", year: "2026",
+    art: "dms",
     icon: "eye",
     title: { en: "Driver Monitoring System: Data Collector", fr: "Driver Monitoring System : collecte de données" },
     tag: { en: "Multisensor tool to collect driver behaviour data (EEG, BLE, 3D camera, steering wheel).", fr: "Outil multisensoriel de collecte de données sur le comportement du conducteur (EEG, BLE, caméra 3D, volant)." },
@@ -784,6 +795,7 @@ window.PROJECTS = [
   },
   {
     id: "pbf-manager", cats: ["fullstack"], status: "private", year: "2025",
+    art: "pbf",
     icon: "factory",
     title: { en: "PBF Manager", fr: "PBF Manager" },
     org: "SONASID",
@@ -812,6 +824,7 @@ window.PROJECTS = [
   },
   {
     id: "healthylife", cats: ["mobile"], status: "public", year: "2025",
+    art: "health",
     icon: "heart",
     title: { en: "HealthyLife: Personal Health Tracker", fr: "HealthyLife : suivi de santé personnel" },
     tag: { en: "Flutter app for medication, appointments and healthy habits, with statistics and reminders.", fr: "Application Flutter de suivi des médicaments, rendez-vous et habitudes, avec statistiques et rappels." },
@@ -823,6 +836,7 @@ window.PROJECTS = [
   },
   {
     id: "cinemax", cats: ["mobile", "iot"], status: "public", year: "2025",
+    art: "cine",
     icon: "film",
     title: { en: "CineMax: Movie Explorer", fr: "CineMax : explorateur de films" },
     org: { en: "Embedded Systems module", fr: "Module Systèmes Embarqués" },
@@ -834,6 +848,7 @@ window.PROJECTS = [
   },
   {
     id: "raho-tech", cats: ["fullstack"], status: "public", year: "2025",
+    art: "raho",
     icon: "workflow",
     title: { en: "RaHo Tech: Internal Request Management", fr: "RaHo Tech : gestion des demandes internes" },
     org: { en: "Pair project", fr: "Projet en binôme" },
@@ -845,6 +860,7 @@ window.PROJECTS = [
   },
   {
     id: "jee-hotel", cats: ["fullstack"], status: "public", year: "2026",
+    art: "jee",
     icon: "building",
     title: { en: "Hotel Booking & Sports Club (Spring Boot)", fr: "Réservation d'hôtel et club sportif (Spring Boot)" },
     org: { en: "Pair project", fr: "Projet en binôme" },
@@ -856,6 +872,7 @@ window.PROJECTS = [
   },
   {
     id: "chatbots-study", cats: ["agentic", "mobile"], status: "public", year: "2025",
+    art: "chatbot",
     icon: "chat",
     title: { en: "Chatbots on Social Networks: Study & Implementation", fr: "Chatbots sur les réseaux sociaux : étude et mise en œuvre" },
     org: { en: "Feb - May 2025", fr: "Fév. - Mai 2025" },
@@ -866,6 +883,7 @@ window.PROJECTS = [
   },
   {
     id: "qos-network", cats: ["iot"], status: "public", year: "2024",
+    art: "qos",
     icon: "network",
     title: { en: "Network Quality of Service Analysis", fr: "Analyse de la qualité de service (QoS) réseau" },
     org: { en: "Oct - Dec 2024", fr: "Oct. - Déc. 2024" },

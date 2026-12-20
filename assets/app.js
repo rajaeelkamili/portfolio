@@ -45,6 +45,38 @@
       return '<rect class="' + (hl.indexOf(i) >= 0 ? "dot" : "bc") + '" x="' + (x0 + i * step) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="1.5"/>';
     }).join("");
   }
+  var CELL = { b: "bx", G: "bgg", g: "g", r: "r", a: "amber", m: "bm" };
+  function cells(rows, x0, y0, sx, sy, w, h) {
+    var out = "";
+    rows.forEach(function (row, r) {
+      row.split("").forEach(function (ch, c) {
+        if (!CELL[ch]) return;
+        out += '<rect class="' + CELL[ch] + '" x="' + (x0 + c * sx) + '" y="' + (y0 + r * sy) + '" width="' + w + '" height="' + h + '" rx="2"/>';
+      });
+    });
+    return out;
+  }
+  function heat(rows, x0, y0) {
+    var out = "";
+    rows.forEach(function (row, r) {
+      row.split("").forEach(function (ch, c) {
+        var v = +ch, x = x0 + c * 17, y = y0 + r * 15;
+        out += v
+          ? '<rect class="g" x="' + x + '" y="' + y + '" width="14" height="12" rx="3" opacity="' + (0.12 + v * 0.085).toFixed(2) + '"/>'
+          : '<rect class="bx" x="' + x + '" y="' + y + '" width="14" height="12" rx="3"/>';
+      });
+    });
+    return out;
+  }
+  function pix(rows, x0, y0, sz, gap) {
+    var out = "";
+    rows.forEach(function (row, r) {
+      row.split("").forEach(function (ch, c) {
+        out += '<rect class="' + (ch === "#" ? "g" : "bc") + '" x="' + (x0 + c * (sz + gap)) + '" y="' + (y0 + r * (sz + gap)) + '" width="' + sz + '" height="' + sz + '" rx="2"' + (ch === "#" ? "" : ' opacity=".35"') + "/>";
+      });
+    });
+    return out;
+  }
   var ART = {
     ocp:
       '<rect class="bx" x="18" y="12" width="304" height="136" rx="10"/><path class="ln" d="M18 34h304"/>' +
@@ -125,6 +157,305 @@
       '<circle class="dot" cx="150" cy="56" r="3.5"/><circle class="dot" cx="164" cy="94" r="3.5"/><circle class="dot" cx="188" cy="68" r="3.5"/>' +
       '<circle class="bm" cx="256" cy="58" r="3.5"/><circle class="bm" cx="272" cy="96" r="3.5"/><circle class="bm" cx="292" cy="70" r="3.5"/>' +
       '<text class="s" x="126" y="146">TECHKILA · EXPRESS 5 + MONGO</text>',
+    terramind:
+      '<text class="s" x="18" y="22">TERRAMIND AI · ENVIRONMENTAL RISK</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">MOROCCO · SENTINEL-1/2</text>' +
+      heat(["12332100", "24664210", "36896421", "24664210", "12332100"], 18, 38) +
+      '<text class="s" x="18" y="126">SPATIAL BLOCK CV · 5 KM</text>' +
+      '<text class="s" x="18" y="144">SENTINEL-1/2 · DEM · CHIRPS</text>' +
+      '<rect class="bx" x="168" y="36" width="154" height="54" rx="8"/>' +
+      '<text class="s" x="178" y="51">FLOOD · PR-AUC</text>' +
+      '<text class="big" x="176" y="78">0.987</text>' +
+      '<text class="k" x="312" y="78" text-anchor="end">SPATIAL CV</text>' +
+      '<rect class="bx" x="168" y="96" width="154" height="38" rx="8"/>' +
+      '<text class="s" x="178" y="111">TERRAIN ALONE</text>' +
+      '<text class="k" x="312" y="111" text-anchor="end">0.983</text>' +
+      '<rect class="bc" x="178" y="120" width="134" height="4" rx="2"/><rect class="dot" x="178" y="120" width="102" height="4" rx="2"/>' +
+      '<text class="k" x="322" y="144" text-anchor="end">14 MODULES · MAPLIBRE</text>',
+    nexus:
+      '<text class="s" x="18" y="22">NEXUS / DIGITAL TWIN</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">WIP · C-MAPSS</text>' +
+      '<rect class="bx" x="18" y="38" width="76" height="62" rx="6"/>' +
+      '<circle class="ln" cx="56" cy="66" r="15"/><circle class="ln" cx="56" cy="66" r="8"/>' +
+      '<circle class="dot" cx="56" cy="66" r="3.5"/>' +
+      '<path class="ln" d="M56 43v8M56 81v8M33 66h8M71 66h8M40 50l6 6M66 76l6 6M72 50l-6 6M46 76l-6 6"/>' +
+      '<text class="s" x="56" y="116" text-anchor="middle">SENSORS</text>' +
+      '<path class="fl" d="M94 70h34M206 66h24"/>' +
+      '<rect class="bgg" x="128" y="42" width="78" height="54" rx="8"/>' +
+      '<text class="t" x="167" y="66" text-anchor="middle">TWIN</text>' +
+      '<text class="k" x="167" y="82" text-anchor="middle">MQTT · KAFKA</text>' +
+      '<rect class="bx" x="230" y="38" width="94" height="62" rx="8"/>' +
+      '<text class="s" x="240" y="54">ENDPOINTS</text>' +
+      '<text class="big" x="240" y="86">4</text>' +
+      '<rect class="bx" x="18" y="124" width="66" height="20" rx="5"/><text class="s" x="27" y="137">FASTAPI</text>' +
+      '<rect class="bx" x="92" y="124" width="72" height="20" rx="5"/><text class="s" x="101" y="137">INFLUXDB</text>' +
+      '<rect class="bx" x="172" y="124" width="84" height="20" rx="5"/><text class="s" x="181" y="137">MQTT/KAFKA</text>' +
+      '<rect class="bgg" x="264" y="124" width="62" height="20" rx="5"/><text class="k" x="273" y="137">C-MAPSS</text>',
+    forge:
+      '<text class="s" x="18" y="22">AGENTFORGE / MULTI-AGENT</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">WIP</text>' +
+      '<rect class="bx" x="14" y="46" width="52" height="38" rx="6"/><text class="s" x="40" y="63" text-anchor="middle">SPEC</text><text class="k" x="40" y="76" text-anchor="middle">REQ</text>' +
+      '<rect class="bx" x="79" y="46" width="52" height="38" rx="6"/><text class="s" x="105" y="63" text-anchor="middle">ARCH</text><text class="k" x="105" y="76" text-anchor="middle">PLAN</text>' +
+      '<rect class="bgg" x="144" y="46" width="52" height="38" rx="6"/><text class="s" x="170" y="63" text-anchor="middle">CODE</text><text class="k" x="170" y="76" text-anchor="middle">DEV</text>' +
+      '<rect class="bx" x="209" y="46" width="52" height="38" rx="6"/><text class="s" x="235" y="63" text-anchor="middle">TEST</text><text class="k" x="235" y="76" text-anchor="middle">QA</text>' +
+      '<rect class="bx" x="274" y="46" width="52" height="38" rx="6"/><text class="s" x="300" y="63" text-anchor="middle">DEPLOY</text><text class="k" x="300" y="76" text-anchor="middle">SHIP</text>' +
+      '<path class="fl" d="M66 65h13M131 65h13M196 65h13M261 65h13"/>' +
+      '<path class="fl" d="M235 84v16H170v-16"/>' +
+      '<text class="k" x="202" y="114" text-anchor="middle">TEST / DEBUG LOOP</text>' +
+      '<rect class="bx" x="14" y="126" width="82" height="20" rx="5"/><text class="s" x="23" y="139">8 AGENTS</text>' +
+      '<rect class="bx" x="102" y="126" width="100" height="20" rx="5"/><text class="s" x="111" y="139">HUMAN APPROVAL</text>' +
+      '<rect class="bgg" x="208" y="126" width="118" height="20" rx="5"/><text class="k" x="217" y="139">MOCK MODE · NO KEY</text>',
+    reliability:
+      '<text class="s" x="18" y="22">AGENT RELIABILITY · TRACES</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">WIP</text>' +
+      '<rect class="bx" x="16" y="36" width="168" height="94" rx="8"/>' +
+      '<text class="s" x="26" y="50">TRACE</text><text class="k" x="174" y="50" text-anchor="end">SPANS</text>' +
+      '<rect class="bgg" x="26" y="58" width="140" height="6" rx="3"/>' +
+      '<rect class="bm" x="46" y="68" width="84" height="6" rx="3"/>' +
+      '<rect class="bm" x="66" y="78" width="70" height="6" rx="3"/>' +
+      '<rect class="bm" x="82" y="88" width="44" height="6" rx="3"/>' +
+      '<rect class="dot" x="46" y="98" width="28" height="6" rx="3" opacity=".75"/>' +
+      '<rect class="bm" x="110" y="108" width="32" height="6" rx="3"/>' +
+      '<rect class="bgg" x="200" y="44" width="62" height="32" rx="7"/>' +
+      '<text class="k" x="231" y="63" text-anchor="middle">ROUTER</text>' +
+      '<path class="fl" d="M262 60h8V42h6M262 60h14M262 60h8v24h6"/>' +
+      '<rect class="bx" x="276" y="33" width="50" height="18" rx="5"/><text class="s" x="301" y="45" text-anchor="middle">FAST</text>' +
+      '<rect class="bx" x="276" y="54" width="50" height="18" rx="5"/><text class="s" x="301" y="66" text-anchor="middle">MID</text>' +
+      '<rect class="bx" x="276" y="75" width="50" height="18" rx="5"/><text class="s" x="301" y="87" text-anchor="middle">BEST</text>' +
+      '<text class="s" x="208" y="108">COST · LATENCY · QUALITY</text>' +
+      '<text class="s" x="26" y="146">OTEL · PROMETHEUS · POSTGRES</text>' +
+      '<text class="k" x="322" y="146" text-anchor="end">DOCKER COMPOSE</text>',
+    sentiment:
+      '<text class="s" x="18" y="22">IMDB REVIEWS · BiLSTM</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">PyTorch</text>' +
+      '<rect class="bx" x="16" y="36" width="148" height="52" rx="8"/>' +
+      '<text class="s" x="26" y="50">REVIEW · IMDB</text>' +
+      '<rect class="bc" x="26" y="58" width="126" height="5" rx="2.5"/>' +
+      '<rect class="bc" x="26" y="68" width="98" height="5" rx="2.5"/>' +
+      '<rect class="bc" x="26" y="78" width="112" height="5" rx="2.5"/>' +
+      '<path class="fl" d="M164 62h20"/>' +
+      '<rect class="bgg" x="184" y="40" width="142" height="44" rx="8"/>' +
+      '<text class="t" x="255" y="61" text-anchor="middle">BiLSTM</text>' +
+      '<text class="s" x="255" y="75" text-anchor="middle">EMB 128 · 2 × 128</text>' +
+      '<rect class="bx" x="16" y="100" width="70" height="20" rx="10"/><text class="s" x="51" y="113" text-anchor="middle">NEGATIVE</text>' +
+      '<rect class="bgg" x="92" y="100" width="70" height="20" rx="10"/><text class="k" x="127" y="113" text-anchor="middle">POSITIVE</text>' +
+      '<text class="big" x="184" y="130">73.8%</text>' +
+      '<text class="s" x="186" y="144">HONEST TEST ACC</text>' +
+      '<text class="k" x="322" y="144" text-anchor="end">EARLY STOP</text>',
+    pneumonia:
+      '<text class="s" x="18" y="22">CHEST X-RAY · CNN + MCP</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">SHIR TEAM</text>' +
+      '<rect class="bx" x="18" y="34" width="76" height="92" rx="6"/>' +
+      '<ellipse class="bm" cx="42" cy="76" rx="13" ry="25"/>' +
+      '<ellipse class="bm" cx="70" cy="76" rx="13" ry="25"/>' +
+      '<path class="ln" d="M56 46v66M28 62h56M28 76h56M28 90h56" opacity=".45"/>' +
+      '<text class="s" x="56" y="142" text-anchor="middle">X-RAY</text>' +
+      '<path class="fl" d="M94 74h26M188 70h20M188 120h20M154 96v14"/>' +
+      '<rect class="bgg" x="120" y="48" width="68" height="48" rx="8"/>' +
+      '<text class="t" x="154" y="70" text-anchor="middle">CNN</text>' +
+      '<text class="s" x="154" y="84" text-anchor="middle">KERAS</text>' +
+      '<rect class="bx" x="120" y="110" width="68" height="20" rx="5"/><text class="s" x="154" y="123" text-anchor="middle">FASTAPI</text>' +
+      '<rect class="bx" x="208" y="34" width="118" height="50" rx="8"/>' +
+      '<text class="s" x="218" y="49">CLASSIFIER</text>' +
+      '<rect class="bx" x="216" y="56" width="102" height="15" rx="4"/><text class="s" x="224" y="67">NORMAL</text>' +
+      '<rect class="bgg" x="216" y="74" width="102" height="15" rx="4"/><text class="k" x="224" y="85">PNEUMONIA</text>' +
+      '<rect class="bgg" x="208" y="100" width="118" height="42" rx="10"/>' +
+      '<text class="k" x="218" y="118">CHATBOT · MCP</text>' +
+      '<text class="s" x="218" y="132">GOOGLE AI STUDIO</text>',
+    digits:
+      '<text class="s" x="18" y="22">DIGITS · CNN FROM SCRATCH</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">PyTorch</text>' +
+      pix(["..####..", "##...##.", ".....##.", "...####.", ".....##.", ".....##.", "##...##.", ".#####.."], 22, 42, 9, 2) +
+      '<text class="s" x="65" y="144" text-anchor="middle">8×8 · 1,797 IMAGES</text>' +
+      '<path class="fl" d="M110 74h14M182 74h14M254 74h14"/>' +
+      '<rect class="bgg" x="124" y="54" width="58" height="40" rx="7"/><text class="s" x="153" y="68" text-anchor="middle">CONV</text><text class="k" x="153" y="82" text-anchor="middle">16 FILTERS</text>' +
+      '<rect class="bgg" x="196" y="54" width="58" height="40" rx="7"/><text class="s" x="225" y="68" text-anchor="middle">CONV</text><text class="k" x="225" y="82" text-anchor="middle">32 FILTERS</text>' +
+      '<rect class="bx" x="268" y="54" width="54" height="40" rx="7"/><text class="s" x="295" y="66" text-anchor="middle">OUTPUT</text><text class="big" x="295" y="87" text-anchor="middle">3</text>' +
+      '<text class="big" x="124" y="128">96.4%</text>' +
+      '<text class="s" x="126" y="142">TEST ACC · 15 EPOCHS</text>' +
+      '<text class="k" x="322" y="142" text-anchor="end">FIXED SEED</text>',
+    titanic:
+      '<text class="s" x="18" y="22">TITANIC · LOGISTIC REGRESSION</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">SEX › CLASS</text>' +
+      '<path class="bx" d="M24 88h96l-14 22H40z"/>' +
+      '<rect class="bx" x="42" y="72" width="62" height="16" rx="2"/>' +
+      '<rect class="bm" x="50" y="54" width="10" height="18" rx="2"/><rect class="bm" x="68" y="54" width="10" height="18" rx="2"/><rect class="bm" x="86" y="54" width="10" height="18" rx="2"/>' +
+      '<polyline class="ln" points="18,124 27,120 36,124 45,120 54,124 63,120 72,124 81,120 90,124 99,120 108,124 117,120 126,124"/>' +
+      '<text class="s" x="72" y="142" text-anchor="middle">891 PASSENGERS</text>' +
+      '<text class="big" x="150" y="72">80.4%</text>' +
+      '<text class="s" x="152" y="86">ACCURACY</text>' +
+      '<text class="s" x="150" y="106">PRECISION</text><text class="s" x="322" y="106" text-anchor="end">79.3</text>' +
+      '<rect class="bm" x="150" y="112" width="130" height="6" rx="3"/><rect class="dot" x="150" y="112" width="103" height="6" rx="3"/>' +
+      '<text class="s" x="150" y="132">RECALL</text><text class="s" x="322" y="132" text-anchor="end">66.7</text>' +
+      '<rect class="bm" x="150" y="138" width="130" height="6" rx="3"/><rect class="dot" x="150" y="138" width="87" height="6" rx="3"/>',
+    lora:
+      '<text class="s" x="18" y="22">LoRaWAN / LPWAN SIMULATION</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">12 SCENARIOS</text>' +
+      heat(["12332100", "24664210", "36896421", "24664210", "12332100"], 18, 44) +
+      '<circle class="dot" cx="76" cy="80" r="6" opacity=".3"/><circle class="dot" cx="76" cy="80" r="2.8"/>' +
+      '<text class="big" x="170" y="76">25</text>' +
+      '<text class="s" x="172" y="90">GRAPHS · STREAMLIT</text>' +
+      '<text class="s" x="170" y="108">OKUMURA-HATA · ALOHA</text>' +
+      '<text class="s" x="170" y="122">ADR · RAIN FADING</text>' +
+      '<rect class="bgg" x="18" y="126" width="76" height="20" rx="10"/><text class="k" x="56" y="139" text-anchor="middle">LoRaWAN</text>' +
+      '<rect class="bx" x="100" y="126" width="64" height="20" rx="10"/><text class="s" x="132" y="139" text-anchor="middle">NB-IoT</text>' +
+      '<rect class="bx" x="170" y="126" width="64" height="20" rx="10"/><text class="s" x="202" y="139" text-anchor="middle">Sigfox</text>' +
+      '<text class="s" x="322" y="139" text-anchor="end">DUTY 1%</text>',
+    ransom:
+      '<text class="s" x="18" y="22">RANSOMWARE LAB · SONASID</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">ISOLATED VMS</text>' +
+      '<rect class="bx" x="14" y="44" width="62" height="58" rx="7"/>' +
+      '<text class="t" x="24" y="66">$</text>' +
+      '<rect class="bc" x="24" y="74" width="34" height="4" rx="2"/><rect class="bc" x="24" y="82" width="24" height="4" rx="2"/>' +
+      '<text class="s" x="45" y="118" text-anchor="middle">KALI</text>' +
+      '<path class="fl" d="M76 72h30"/>' +
+      '<rect class="bgg" x="106" y="38" width="40" height="74" rx="6"/>' +
+      '<path class="ln" d="M106 52h40M106 66h40M106 80h40M106 94h40M126 38v14M116 52v14M136 52v14M126 66v14M116 80v14M136 80v14M126 94v18"/>' +
+      '<text class="k" x="126" y="128" text-anchor="middle">UFW</text>' +
+      '<text class="s" x="126" y="142" text-anchor="middle">DENY IN</text>' +
+      '<path class="fl" d="M146 57h20M146 107h20"/>' +
+      '<rect class="bx" x="166" y="38" width="158" height="38" rx="7"/>' +
+      '<rect class="bgg" x="174" y="46" width="22" height="22" rx="5"/><circle class="dot" cx="185" cy="57" r="4"/>' +
+      '<text class="s" x="204" y="54">UBUNTU · PROTECTED</text>' +
+      '<text class="k" x="204" y="68">ATTACK BLOCKED</text>' +
+      '<rect class="bx" x="166" y="88" width="158" height="38" rx="7"/>' +
+      '<rect class="bx" x="174" y="96" width="22" height="22" rx="5"/><circle class="r" cx="185" cy="107" r="4"/>' +
+      '<text class="s" x="204" y="104">UBUNTU · UNPROTECTED</text>' +
+      '<text class="bad" x="204" y="118">FILES ENCRYPTED</text>' +
+      '<text class="s" x="322" y="144" text-anchor="end">40-PAGE REPORT</text>',
+    dms:
+      '<text class="s" x="18" y="22">DMS · MULTISENSOR COLLECTOR</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">PyQt6</text>' +
+      '<rect class="bgg" x="10" y="36" width="44" height="22" rx="6"/><text class="k" x="32" y="50" text-anchor="middle">EEG</text>' +
+      '<rect class="bgg" x="10" y="92" width="44" height="22" rx="6"/><text class="k" x="32" y="106" text-anchor="middle">BLE</text>' +
+      '<path class="fl" d="M54 47l15 14M54 103l15 12M232 47l-104 13M232 110l-104 2"/>' +
+      '<circle class="ln" cx="96" cy="88" r="38"/><circle class="ln" cx="96" cy="88" r="30" opacity=".45"/>' +
+      '<path class="ln" d="M96 78V50M86 92L60 108M106 92l26 16"/>' +
+      '<circle class="dot" cx="96" cy="88" r="8"/>' +
+      '<rect class="bgg" x="232" y="36" width="94" height="22" rx="6"/><text class="k" x="241" y="50">3D CAM · OpenCV</text>' +
+      '<rect class="bx" x="232" y="66" width="94" height="22" rx="6"/><text class="s" x="241" y="80">SQLITE + HDF5</text>' +
+      '<rect class="bx" x="232" y="94" width="94" height="44" rx="6"/>' +
+      '<polyline class="sig" points="240,112 248,112 252,104 256,120 260,108 266,114 274,114 280,104 286,120 292,108 298,112 306,112 312,106 318,112"/>' +
+      '<text class="s" x="241" y="132">EEG STREAM</text>' +
+      '<text class="s" x="96" y="148" text-anchor="middle">PyQt6 · MULTITHREADED</text>',
+    pbf:
+      '<text class="s" x="18" y="22">PBF MANAGER · STEEL PLANT</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">SONASID</text>' +
+      '<rect class="bx" x="14" y="36" width="120" height="78" rx="8"/>' +
+      '<rect class="bm" x="24" y="48" width="46" height="20" rx="3"/>' +
+      '<rect class="dot" x="74" y="56" width="18" height="12" rx="3"/>' +
+      '<circle class="dot" cx="34" cy="74" r="4"/><circle class="dot" cx="58" cy="74" r="4"/><circle class="dot" cx="84" cy="74" r="4"/>' +
+      '<path class="ln" d="M22 82h104"/>' +
+      '<text class="s" x="24" y="102">WEIGHBRIDGE</text><text class="k" x="126" y="102" text-anchor="end">SAP</text>' +
+      '<rect class="bx" x="144" y="36" width="88" height="78" rx="8"/>' +
+      cells(["bGGb", "bGbb", "GbGb"], 152, 48, 18, 14, 14, 10) +
+      '<text class="s" x="152" y="102">SCHEDULING</text>' +
+      '<rect class="bx" x="242" y="36" width="84" height="78" rx="8"/>' +
+      bars([16, 26, 20, 32, 24, 28], 252, 10, 6, 84, [3]) +
+      '<text class="s" x="252" y="102">REPORTING</text>' +
+      '<rect class="bgg" x="14" y="126" width="312" height="20" rx="5"/>' +
+      '<text class="k" x="24" y="139">FASTAPI · REACT · SQLALCHEMY · SQLITE · SAP IMPORT</text>',
+    health:
+      '<text class="s" x="18" y="22">HEALTHYLIFE · FLUTTER</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">OFFLINE · SQLITE</text>' +
+      '<rect class="bx" x="18" y="34" width="82" height="112" rx="12"/>' +
+      '<rect class="bc" x="46" y="39" width="26" height="4" rx="2"/>' +
+      '<text class="s" x="28" y="55">TODAY</text>' +
+      '<polyline class="sig" points="28,68 36,68 40,60 44,76 48,64 53,68 62,68 66,58 71,68 80,68 86,68"/>' +
+      '<rect class="bgg" x="28" y="82" width="36" height="14" rx="7"/><rect class="dot" x="46" y="82" width="18" height="14" rx="7"/>' +
+      '<rect class="bc" x="28" y="104" width="50" height="5" rx="2.5"/><rect class="bc" x="28" y="114" width="36" height="5" rx="2.5"/>' +
+      '<rect class="bm" x="48" y="132" width="22" height="3" rx="1.5"/>' +
+      '<rect class="bx" x="114" y="36" width="92" height="20" rx="10"/><text class="s" x="160" y="49" text-anchor="middle">MEDICATIONS</text>' +
+      '<rect class="bx" x="214" y="36" width="112" height="20" rx="10"/><text class="s" x="270" y="49" text-anchor="middle">APPOINTMENTS</text>' +
+      '<rect class="bx" x="114" y="64" width="212" height="60" rx="8"/>' +
+      '<text class="s" x="124" y="78">WEEKLY PROGRESS</text>' +
+      bars([12, 20, 16, 26, 22, 30, 24], 128, 25, 12, 114, [5]) +
+      '<rect class="bgg" x="114" y="132" width="212" height="16" rx="5"/><text class="k" x="124" y="143">LOCAL NOTIFICATIONS · SECURE AUTH</text>',
+    cine:
+      '<text class="s" x="18" y="22">CINEMAX · ANDROID · TMDB</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">FR · EN · AR</text>' +
+      '<rect class="bm" x="18" y="46" width="54" height="76" rx="6"/>' +
+      '<rect class="bx" x="28" y="40" width="54" height="76" rx="6"/>' +
+      '<rect class="bx" x="38" y="34" width="58" height="84" rx="7"/>' +
+      '<rect class="bc" x="46" y="42" width="42" height="44" rx="4"/>' +
+      '<path class="dot" d="M62 55l16 9-16 9z"/>' +
+      '<text class="s" x="46" y="103">100 FILMS</text>' +
+      '<text class="s" x="32" y="134">MOVIE EXPLORER</text>' +
+      '<rect class="bx" x="114" y="34" width="212" height="22" rx="11"/>' +
+      '<circle class="ln" cx="127" cy="45" r="4"/><path class="ln" d="M130 48l4 4"/>' +
+      '<text class="s" x="140" y="48">TEXT + VOICE SEARCH</text>' +
+      '<rect class="bgg" x="114" y="64" width="84" height="20" rx="10"/><text class="k" x="156" y="77" text-anchor="middle">CineBot AI</text>' +
+      '<rect class="bx" x="204" y="64" width="58" height="20" rx="10"/><text class="s" x="233" y="77" text-anchor="middle">NFC</text>' +
+      '<rect class="bx" x="268" y="64" width="58" height="20" rx="10"/><text class="s" x="297" y="77" text-anchor="middle">MAPS</text>' +
+      '<rect class="bx" x="114" y="92" width="212" height="54" rx="8"/>' +
+      '<text class="s" x="124" y="106">6-SENSOR LIVE DASHBOARD</text>' +
+      '<circle class="ln" cx="132" cy="126" r="8"/><circle class="dot" cx="132" cy="126" r="3"/>' +
+      '<circle class="ln" cx="166" cy="126" r="8"/><circle class="dot" cx="166" cy="126" r="3"/>' +
+      '<circle class="ln" cx="200" cy="126" r="8"/><circle class="dot" cx="200" cy="126" r="3"/>' +
+      '<circle class="ln" cx="234" cy="126" r="8"/><circle class="dot" cx="234" cy="126" r="3"/>' +
+      '<circle class="ln" cx="268" cy="126" r="8"/><circle class="dot" cx="268" cy="126" r="3"/>' +
+      '<circle class="ln" cx="302" cy="126" r="8"/><circle class="dot" cx="302" cy="126" r="3"/>',
+    raho:
+      '<text class="s" x="18" y="22">RAHO TECH · REQUEST WORKFLOW</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">PHP · MYSQL</text>' +
+      '<rect class="bx" x="14" y="38" width="94" height="36" rx="7"/><text class="s" x="61" y="54" text-anchor="middle">REQUESTER</text><text class="k" x="61" y="66" text-anchor="middle">CREATES</text>' +
+      '<rect class="bgg" x="122" y="38" width="94" height="36" rx="7"/><text class="k" x="169" y="54" text-anchor="middle">VALIDATOR</text><text class="s" x="169" y="66" text-anchor="middle">APPROVES</text>' +
+      '<rect class="bx" x="230" y="38" width="96" height="36" rx="7"/><text class="s" x="278" y="54" text-anchor="middle">ADMIN</text><text class="k" x="278" y="66" text-anchor="middle">DASHBOARDS</text>' +
+      '<path class="fl" d="M108 56h14M216 56h14"/>' +
+      '<rect class="bx" x="14" y="88" width="312" height="58" rx="8"/>' +
+      '<path class="ln" d="M44 110h258"/><path class="fl" d="M44 110h172"/>' +
+      '<circle class="dot" cx="44" cy="110" r="6"/><circle class="dot" cx="130" cy="110" r="6"/><circle class="dot" cx="216" cy="110" r="6"/>' +
+      '<circle class="bx" cx="302" cy="110" r="6"/><circle class="dot" cx="302" cy="110" r="2.5"/>' +
+      '<text class="s" x="44" y="132" text-anchor="middle">SUBMIT</text>' +
+      '<text class="s" x="130" y="132" text-anchor="middle">REVIEW</text>' +
+      '<text class="s" x="216" y="132" text-anchor="middle">VALIDATE</text>' +
+      '<text class="k" x="302" y="132" text-anchor="middle">NOTIFY</text>',
+    jee:
+      '<text class="s" x="18" y="22">JEE · SPRING BOOT · JPA</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">2 APPS</text>' +
+      '<rect class="bx" x="14" y="36" width="150" height="108" rx="8"/>' +
+      '<text class="k" x="24" y="52">HOTEL BOOKING</text>' +
+      cells(["bbbbbbb", "bGGGbbb", "bbbbGbb"], 24, 60, 16, 14, 13, 11) +
+      '<text class="s" x="24" y="134">Thymeleaf · JPA/Hibernate</text>' +
+      '<rect class="bx" x="174" y="36" width="152" height="108" rx="8"/>' +
+      '<text class="k" x="184" y="52">SPORTS CLUB · REST</text>' +
+      '<rect class="bgg" x="184" y="58" width="132" height="18" rx="5"/><text class="k" x="192" y="70">GET</text><text class="s" x="222" y="70">/clubs</text>' +
+      '<rect class="bx" x="184" y="80" width="132" height="18" rx="5"/><text class="k" x="192" y="92">GET</text><text class="s" x="222" y="92">/members</text>' +
+      '<rect class="bx" x="184" y="102" width="132" height="18" rx="5"/><text class="k" x="192" y="114">POST</text><text class="s" x="226" y="114">/activities</text>' +
+      '<text class="s" x="184" y="134">Spring Boot · JPA/Hibernate</text>',
+    chatbot:
+      '<text class="s" x="18" y="22">CHATBOTS · TELEGRAM GUIDANCE</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">BOTFATHER</text>' +
+      '<circle class="dot" cx="34" cy="54" r="14"/>' +
+      '<path class="bx" d="M26 55l16-9-5 15-4-4-7-2z"/>' +
+      '<rect class="bx" x="56" y="40" width="124" height="26" rx="10"/><text class="s" x="66" y="56">Which track fits you?</text>' +
+      '<rect class="bgg" x="88" y="72" width="100" height="22" rx="10"/><text class="k" x="98" y="86">WEIGHTED QUIZ</text>' +
+      '<rect class="bx" x="56" y="100" width="144" height="26" rx="10"/><text class="s" x="66" y="116">Tracks · resources · FAQ</text>' +
+      '<rect class="bx" x="204" y="36" width="122" height="86" rx="8"/>' +
+      '<text class="k" x="214" y="52">COMPARATIVE STUDY</text>' +
+      '<circle class="dot" cx="218" cy="66" r="3"/><rect class="bc" x="228" y="63" width="76" height="5" rx="2.5"/>' +
+      '<circle class="dot" cx="218" cy="80" r="3"/><rect class="bc" x="228" y="77" width="62" height="5" rx="2.5"/>' +
+      '<circle class="dot" cx="218" cy="94" r="3"/><rect class="bc" x="228" y="91" width="70" height="5" rx="2.5"/>' +
+      '<circle class="dot" cx="218" cy="108" r="3"/><rect class="bc" x="228" y="105" width="54" height="5" rx="2.5"/>' +
+      '<rect class="bgg" x="204" y="128" width="122" height="18" rx="9"/><text class="k" x="265" y="140" text-anchor="middle">TEAM COORDINATION</text>' +
+      '<text class="s" x="18" y="144">Python · BotFather</text>',
+    qos:
+      '<text class="s" x="18" y="22">QOS ANALYSIS · NETWORK</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">WIRESHARK · IPERF</text>' +
+      '<rect class="bx" x="14" y="36" width="182" height="86" rx="8"/>' +
+      '<text class="s" x="24" y="50">LATENCY · PINGPLOTTER</text>' +
+      '<path class="fl" d="M24 86h162"/>' +
+      '<polyline class="sig" points="28,96 42,92 56,100 70,94 84,98 98,64 112,96 126,92 140,100 154,94 168,98 182,92"/>' +
+      '<circle class="r" cx="98" cy="64" r="3"/>' +
+      '<rect class="bx" x="208" y="36" width="118" height="58" rx="8"/>' +
+      '<text class="s" x="218" y="48">PACKETS</text>' +
+      cells(["gggggg", "ggrgga", "gbggrg"], 218, 56, 14, 12, 10, 8) +
+      '<rect class="bx" x="208" y="102" width="118" height="42" rx="8"/>' +
+      '<circle class="dot" cx="214" cy="116" r="2"/><text class="s" x="220" y="119">LATENCY</text>' +
+      '<circle class="dot" cx="266" cy="116" r="2"/><text class="s" x="272" y="119">BANDWIDTH</text>' +
+      '<circle class="dot" cx="214" cy="132" r="2"/><text class="s" x="220" y="135">LOSS</text>' +
+      '<circle class="dot" cx="266" cy="132" r="2"/><text class="s" x="272" y="135">AVAIL.</text>' +
+      '<text class="s" x="14" y="142">TEAM LEADERSHIP · OCT–DEC 2024</text>',
   };
   function tx(o) { return o && typeof o === "object" && !Array.isArray(o) && ("en" in o || "fr" in o) ? o[lang] || o.en : o; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -226,7 +557,7 @@
         : icon(p.icon, 1.3);
       var head = p.num
         ? '<div class="kind"><b>' + esc(p.num) + "</b>" + esc(tx(p.kind)) + '<i class="st ' + p.status + '">' + t.status[p.status] + "</i></div>"
-        : "<small>" + esc(p.year + (p.org ? " · " + tx(p.org) : "")) + "</small>";
+        : "<small>" + esc(p.year + (p.org ? " · " + tx(p.org) : "") + " · " + t.status[p.status]) + "</small>";
       var badges = art
         ? ""
         : '<div class="badges"><span class="pill ' + p.status + '">' + t.status[p.status] + "</span>" + (p.caseStudy ? '<span class="case-badge">' + t.labels.caseStudy + "</span>" : "") + "</div>" + (p.featured ? '<span class="star">★</span>' : "");

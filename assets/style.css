@@ -261,6 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .scene .sig{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.8}
 .scene .t{fill:var(--text);font:600 15px var(--display)}
 .scene .s{fill:var(--muted);font:8px var(--mono);letter-spacing:.04em}
+.scene .bad{fill:#ef4444;font:8px var(--mono);letter-spacing:.04em}
 .scene .k{fill:var(--green);font:8px var(--mono);letter-spacing:.04em}
 .scene .u{fill:var(--green);font:9px var(--mono)}
 .scene .big{fill:var(--text);font:600 27px var(--display);letter-spacing:-.04em}
@@ -273,6 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 :root[data-theme=light] .scene .bm{fill:#8b9984;opacity:.4}
 :root[data-theme=light] .scene .sig{stroke:#5b6656;opacity:.85}
 :root[data-theme=light] .scene .s{fill:#68735f}
+:root[data-theme=light] .scene .bad{fill:#dc2626}
 :root[data-theme=light] .scene .t{fill:#11160e}
 :root[data-theme=light] .thumb.has-art:after{background:linear-gradient(180deg,#f7f8f499,transparent 30%,transparent 76%,#f7f8f473)}
 :root[data-theme=light] .case-badge{background:color-mix(in srgb,#fff 75%,transparent)}
