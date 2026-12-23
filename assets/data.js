@@ -21,7 +21,7 @@ window.I18N = {
       scroll: "Scroll to explore",
     },
     stats: [
-      { n: 26, s: "", l: "projects built" },
+      { n: 27, s: "", l: "projects built" },
       { n: 2, s: "", l: "industrial internships" },
       { n: 14, s: "", l: "AWS, Google Cloud & Cisco certifications" },
       { n: 3, s: "", l: "languages spoken" },
@@ -148,7 +148,7 @@ window.I18N = {
       scroll: "Défiler pour explorer",
     },
     stats: [
-      { n: 26, s: "", l: "projets réalisés" },
+      { n: 27, s: "", l: "projets réalisés" },
       { n: 2, s: "", l: "stages en milieu industriel" },
       { n: 14, s: "", l: "certifications AWS, Google Cloud et Cisco" },
       { n: 3, s: "", l: "langues parlées" },
@@ -265,7 +265,7 @@ window.I18N = {
 /* cat: agentic | ml | fullstack | mobile | iot | cyber  (a project can have several) */
 window.PROJECTS = [
   {
-    id: "terramind-ai", cats: ["ml", "fullstack"], status: "private", year: "2026", featured: true,
+    id: "terramind-ai", cats: ["ml", "fullstack"], status: "public", year: "2026", featured: true,
     art: "terramind",
     icon: "grid",
     title: { en: "TerraMind AI: Environmental Risk Intelligence for Morocco", fr: "TerraMind AI : intelligence des risques environnementaux au Maroc" },
@@ -281,7 +281,8 @@ window.PROJECTS = [
     },
     gallery: ["assets/img/terramind-flood.webp", "assets/img/terramind-models.webp"],
     galleryWide: true,
-    notes: { en: "Private repository. Flood susceptibility is not a forecast, and the labels come from satellite water detection, not ground truth.", fr: "Dépôt privé. La susceptibilité à l'inondation n'est pas une prévision, et les labels viennent de la détection d'eau par satellite, pas d'une vérité terrain." },
+    notes: { en: "Flood susceptibility is not a forecast, and the labels come from satellite water detection, not ground truth.", fr: "La susceptibilité à l'inondation n'est pas une prévision, et les labels viennent de la détection d'eau par satellite, pas d'une vérité terrain." },
+    links: { repo: "https://github.com/rajaeelkamili/terramind-ai" },
     caseStudy: true,
     decisions: { en: ["Spatial block cross-validation instead of random splits, so scores are not inflated by neighbouring pixels.", "Run a modality ablation and a no-training topographic baseline before claiming that fusion helps.", "Tag every value as observed, derived, model or synthetic, and show missing analyses as unavailable instead of filling them.", "Compare rainfall forecasts to climatology, seasonal and persistence baselines, and publish the small gain."], fr: ["Validation croisée spatiale par blocs plutôt que des découpages aléatoires, pour que les scores ne soient pas gonflés par les pixels voisins.", "Faire une ablation par modalité et une baseline topographique sans entraînement avant d'affirmer que la fusion aide.", "Étiqueter chaque valeur observée, dérivée, modèle ou synthétique, et afficher les analyses manquantes comme indisponibles au lieu de les combler.", "Comparer les prévisions de pluie à la climatologie, au saisonnier naïf et à la persistance, et publier le faible gain."] },
     next: { en: ["Weak flood labels from a water index threshold, not field data.", "One flood case study so far; a reduced version (k3s, ECR, S3) was deployed on a temporary AWS Academy lab and published by Jenkins; the full EKS architecture is validated but not deployed."], fr: ["Labels d'inondation faibles issus d'un seuil sur indice d'eau, pas de données de terrain.", "Une seule étude de cas d'inondation pour l'instant ; une version réduite (k3s, ECR, S3) a été déployée sur un lab AWS Academy temporaire et publiée par Jenkins ; l'architecture EKS complète est validée mais non déployée."] },
@@ -374,7 +375,7 @@ window.PROJECTS = [
     },
     gallery: ["assets/img/iiot-mg1.webp", "assets/img/iiot-slicing.webp", "assets/img/iiot-latency.webp", "assets/img/iiot-models.webp"],
     galleryWide: true,
-    notes: { en: "Advanced Mobile Systems course project done with two classmates, Houda Riad and Chaimae Bahlaouane. Private repository.", fr: "Projet du module Systèmes mobiles avancés réalisé avec deux camarades, Houda Riad et Chaimae Bahlaoui. Dépôt privé." },
+    notes: { en: "Advanced Mobile Systems course project done with two classmates, Houda Riad and Chaimae Bahlaouane. Private repository.", fr: "Projet du module Systèmes mobiles avancés réalisé avec deux camarades, Houda Riad et Chaimae Bahlaouane. Dépôt privé." },
     caseStudy: true,
     decisions: { en: ["Validate the simulator against M/G/1 theory before trusting any experiment built on it.", "Compare four schedulers (FIFO, strict priority, rigid slicing, WFQ) under the same bursty traffic.", "Test the latency model on simulations and bursty traffic it never saw during training.", "Use bootstrap 95% confidence intervals so gains are statistically defensible, and report the cases where priority does not help."], fr: ["Valider le simulateur face à la théorie M/G/1 avant de faire confiance à toute expérience construite dessus.", "Comparer quatre ordonnanceurs (FIFO, priorité stricte, slicing rigide, WFQ) sous le même trafic en rafales.", "Tester le modèle de latence sur des simulations et un trafic en rafales jamais vus à l'entraînement.", "Utiliser des intervalles de confiance bootstrap à 95 % pour que les gains soient défendables, et rapporter les cas où la priorité n'aide pas."] },
     next: { en: ["Results come from simulation, not from a live 4G/5G network.", "Small 60-byte cyclic packets gain almost nothing from priority, which limits the scheduling conclusions."], fr: ["Les résultats viennent de simulations, pas d'un réseau 4G/5G réel.", "Les petits paquets cycliques de 60 octets gagnent presque rien avec la priorité, ce qui limite les conclusions sur l'ordonnancement."] },
