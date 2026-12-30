@@ -290,13 +290,13 @@
       '<rect class="bm" x="150" y="138" width="130" height="6" rx="3"/><rect class="dot" x="150" y="138" width="87" height="6" rx="3"/>',
     lora:
       '<text class="s" x="18" y="22">LoRaWAN / LPWAN SIMULATION</text>' +
-      '<text class="k" x="322" y="22" text-anchor="end">12 SCENARIOS</text>' +
+      '<text class="k" x="322" y="22" text-anchor="end">PLAYABLE SITE</text>' +
       heat(["12332100", "24664210", "36896421", "24664210", "12332100"], 18, 44) +
       '<circle class="dot" cx="76" cy="80" r="6" opacity=".3"/><circle class="dot" cx="76" cy="80" r="2.8"/>' +
       '<text class="big" x="170" y="76">25</text>' +
-      '<text class="s" x="172" y="90">GRAPHS · STREAMLIT</text>' +
+      '<text class="s" x="172" y="90">GRAPHS · 64 TESTS</text>' +
       '<text class="s" x="170" y="108">OKUMURA-HATA · ALOHA</text>' +
-      '<text class="s" x="170" y="122">ADR · RAIN FADING</text>' +
+      '<text class="s" x="170" y="122">COLLISIONS · CAPTURE</text>' +
       '<rect class="bgg" x="18" y="126" width="76" height="20" rx="10"/><text class="k" x="56" y="139" text-anchor="middle">LoRaWAN</text>' +
       '<rect class="bx" x="100" y="126" width="64" height="20" rx="10"/><text class="s" x="132" y="139" text-anchor="middle">NB-IoT</text>' +
       '<rect class="bx" x="170" y="126" width="64" height="20" rx="10"/><text class="s" x="202" y="139" text-anchor="middle">Sigfox</text>' +
@@ -595,7 +595,8 @@
     if (p.next) h += "<div><h4>" + L.next + "</h4><ul>" + tx(p.next).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     if (p.notes) h += '<div class="note">' + esc(tx(p.notes)) + "</div>";
     if (p.links) {
-      h += '<div class="links">' + (p.links.repo ? '<a class="btn solid" target="_blank" rel="noreferrer" href="' + p.links.repo + '">' + t.links.repo + " ↗</a>" : "") +
+      h += '<div class="links">' + (p.links.site ? '<a class="btn solid" target="_blank" rel="noreferrer" href="' + p.links.site + '">' + t.links.site + " ↗</a>" : "") +
+        (p.links.repo ? '<a class="btn ' + (p.links.site ? "plain" : "solid") + '" target="_blank" rel="noreferrer" href="' + p.links.repo + '">' + t.links.repo + " ↗</a>" : "") +
         (p.links.demo ? '<a class="btn plain" target="_blank" rel="noreferrer" href="' + p.links.demo + '">' + t.links.demo + " ↗</a>" : "") + "</div>";
     }
     h += "</div>";
