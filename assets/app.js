@@ -99,13 +99,13 @@
       '<text class="s" x="22" y="146">SKAB · 8 SENSORS · 16 RUNS</text>' +
       '<text class="s" x="318" y="146" text-anchor="end">FP 34 %</text>',
     network:
-      '<text class="s" x="22" y="30">P95 LATENCY</text>' +
+      '<text class="s" x="22" y="30">5G ALARMS LOST</text>' +
       '<path class="ln" d="M24 128h190"/>' +
-      '<rect class="bm" x="46" y="58" width="34" height="70" rx="4"/><rect class="bgg" x="100" y="108" width="34" height="20" rx="4"/>' +
-      '<text class="s" x="46" y="146">BASE</text><text class="s" x="100" y="146">GBM</text>' +
-      '<text class="s" x="46" y="50">18.4 ms</text><text class="k" x="100" y="100">3.9 ms</text>' +
-      '<text class="big" x="222" y="74">−79 %</text><text class="s" x="224" y="90">MAE · GBM</text>' +
-      '<text class="s" x="222" y="114">M/G/1 · 0.20 %</text><text class="s" x="222" y="128">P95 −40 ms · LTE</text>',
+      '<rect class="bm" x="46" y="58" width="34" height="70" rx="4"/><rect class="bgg" x="100" y="125" width="34" height="3" rx="1.5"/>' +
+      '<text class="s" x="46" y="146">PRIORITY</text><text class="s" x="100" y="146">+ MEM, 1 MSG</text>' +
+      '<text class="s" x="46" y="50">81 %</text><text class="k" x="100" y="117">0.1 %</text>' +
+      '<text class="big" x="222" y="74">85 ms</text><text class="s" x="224" y="90">P95 LATENCY</text>' +
+      '<text class="s" x="222" y="114">M/G/1 · 0.8 %</text><text class="s" x="222" y="128">25 TESTS</text>',
     search:
       '<circle class="bx" cx="94" cy="82" r="30"/>' +
       '<text class="t" x="94" y="80" text-anchor="middle">PFE</text><text class="s" x="94" y="94" text-anchor="middle">FINDER</text>' +
