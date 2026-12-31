@@ -1,0 +1,77 @@
+/* Deux mondes : l'usine (murs verts, laiton, capsules rouges) et le standard téléphonique (bois, lampes). */
+body[data-vue=usine] {
+  --fond: #efe6cf; --encre: #17302f; --repos: #d5c9a6; --actif: #17504d; --rouge: #b9271b; --rond: 22px; --bois: #c9973f;
+  --police: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Arial Narrow", sans-serif;
+}
+body[data-vue=defi] {
+  --fond: #e2ddd0; --encre: #241711; --repos: #c8bfab; --actif: #241711; --rouge: #a8231b; --rond: 6px; --bois: #6b3f28;
+  --police: Rockwell, "Roboto Slab", Cambria, Georgia, serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 17px/1.5 var(--police); }
+:focus-visible { outline: 3px solid #0b57ff; outline-offset: 2px; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+[hidden] { display: none !important; }
+
+header, .pupitre, .etagere, footer { padding-inline: max(16px, 3vw); }
+header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 44px; align-items: end; padding-block: 14px 12px; }
+h1 { margin: 0; font-size: clamp(29px, 3.6vw, 46px); line-height: 1.05; text-wrap: balance; }
+h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; }
+.intro p { margin: 0; max-width: 62ch; }
+nav { display: flex; gap: 22px; margin-bottom: 4px; }
+nav button { all: unset; cursor: pointer; min-height: 44px; display: flex; align-items: center; border-bottom: 3px solid transparent; }
+nav button:focus-visible { outline: 3px solid #0b57ff; }
+nav button[aria-current=page] { border-color: var(--rouge); font-weight: 700; }
+canvas { display: block; width: 100%; touch-action: pan-y; }
+
+.pupitre { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px 44px; padding-block: 16px 22px; }
+#commandes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 28px; align-content: start; }
+.actions, .levier, .large, .credits { grid-column: 1 / -1; }
+.actions, .levier, .choix { display: flex; flex-wrap: wrap; gap: 8px; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend, .nom { display: block; padding: 0; margin-bottom: 4px; font-weight: 700; }
+.bouton { font: inherit; font-weight: 700; color: var(--encre); background: var(--repos); border: 0; border-radius: var(--rond); min-height: 46px; padding: 9px 19px; cursor: pointer; }
+.bouton.principal { background: var(--rouge); color: #fff; }
+.bouton:hover { filter: brightness(1.07); }
+.levier .bouton { flex: 1 1 180px; min-height: 60px; font-size: 18px; }
+.levier .bouton[aria-pressed=true] { background: var(--actif); color: #fff; }
+.choix { gap: 4px; }
+.choix label { position: relative; }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: block; padding: 9px 13px; min-height: 44px; background: var(--repos); border-radius: var(--rond); }
+.choix input:checked + span { background: var(--actif); color: #fff; }
+.choix input:focus-visible + span { outline: 3px solid #0b57ff; outline-offset: 2px; }
+.choix input:disabled + span { opacity: .55; cursor: not-allowed; }
+input[type=range] { width: 100%; height: 36px; margin: 0; accent-color: var(--rouge); cursor: pointer; }
+.credits { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.credits i { width: 24px; height: 24px; border-radius: 50%; background: #c9973f; border: 3px solid #8a6121; }
+.credits i.pris { background: none; border-style: dashed; }
+
+#resultat p { margin: 6px 0; }
+.chiffre { font-size: clamp(40px, 5vw, 60px); line-height: 1; font-weight: 700; color: var(--rouge); font-variant-numeric: tabular-nums; }
+.note { font-size: 15px; }
+.reussi { background: var(--actif); color: #fff; padding: 10px 14px; border-radius: 6px; }
+.barres { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px 10px; align-items: center; margin-block: 8px; }
+.barres i { display: block; height: 16px; min-width: 2px; background: var(--rouge); }
+
+/* Les essais sont des bocaux posés sur une étagère. */
+.etagere { padding-block: 4px 26px; }
+#essais { display: flex; gap: 18px; align-items: end; overflow-x: auto; padding: 6px 2px 0; border-bottom: 9px solid var(--bois); min-height: 96px; }
+#essais > p { align-self: center; margin: 0 0 8px; }
+.essai { flex: none; width: 148px; font: inherit; font-size: 15px; line-height: 1.35; color: var(--encre); background: none; border: 0; padding: 4px; cursor: pointer; text-align: center; }
+.essai b { display: block; font-size: 19px; }
+.essai .pot { position: relative; display: block; margin: 6px auto 0; border: 3px solid #2f7f79; border-top-width: 5px; border-radius: 5px 5px 8px 8px; background: #cfeee8; overflow: hidden; }
+.essai .pot i { position: absolute; inset: auto 0 0; background: #d8301f; }
+.essai.bon .pot { border-color: #17504d; box-shadow: 0 0 0 3px #f2c45c; }
+
+footer { background: var(--actif); color: #fff; padding-block: 24px 30px; }
+.colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 36px; }
+.colonnes p { margin: 0; font-size: 16px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  header, .pupitre, #commandes, .colonnes { grid-template-columns: minmax(0, 1fr); }
+  /* le résultat juste sous la scène, sauf pendant que la main est au levier */
+  body[data-vue=usine] #resultat, body[data-phase=fini] #resultat { order: -1; }
+  .levier .bouton { flex-basis: 140px; font-size: 16px; padding-inline: 8px; }
+}
