@@ -12,7 +12,10 @@
 <header>
   <h1 id="titre"></h1>
   <div class="intro">
-    <nav aria-label="Écrans"><button data-vue="usine">L'usine</button><button data-vue="defi">Le défi</button></nav>
+    <div class="barre">
+      <nav aria-label="Écrans" data-t-nom="ecrans"><button data-vue="usine" data-t="usine">L'usine</button><button data-vue="defi" data-t="defi">Le défi</button></nav>
+      <div class="langues" role="group" aria-label="Langue" data-t-nom="langue"><button data-langue="fr" lang="fr" title="Français">FR</button><button data-langue="en" lang="en" title="English">EN</button></div>
+    </div>
     <p id="mission"></p>
   </div>
 </header>
@@ -21,38 +24,39 @@
   <div class="pupitre">
     <form id="commandes" autocomplete="off">
       <div class="levier" data-si="defi">
-        <button type="button" class="bouton" data-levier="1">▲ Passer les alarmes</button>
-        <button type="button" class="bouton" data-levier="0">▼ Passer l'ordinaire</button>
+        <button type="button" class="bouton" data-levier="1" data-t="leverAlarmes">▲ Passer les alarmes</button>
+        <button type="button" class="bouton" data-levier="0" data-t="leverOrdinaire">▼ Passer l'ordinaire</button>
       </div>
       <div class="actions">
-        <button type="button" class="bouton principal" id="lancer"></button>
-        <button type="button" class="bouton" id="fin">Voir la fin</button>
-        <button type="button" class="bouton" id="autre">Autre incident</button>
+        <button type="button" class="bouton principal" id="lancer" disabled>…</button>
+        <button type="button" class="bouton" id="fin" data-t="fin" disabled>Voir la fin</button>
+        <button type="button" class="bouton" id="autre" data-t="autre" disabled>Autre incident</button>
       </div>
       <p class="credits" data-si="manche2" id="credits"></p>
-      <fieldset data-si="libre"><legend>Réseau</legend><div class="choix">
+      <fieldset data-si="libre"><legend data-t="reseau">Réseau</legend><div class="choix">
         <label><input type="radio" name="reseau" value="5G-like" checked><span>5G-like</span></label>
         <label><input type="radio" name="reseau" value="LTE-like"><span>LTE-like</span></label></div></fieldset>
-      <fieldset data-si="reglable"><legend>Tube de sortie</legend><div class="choix">
-        <label><input type="radio" name="debit" value="1" checked><span>Débit normal</span></label>
-        <label><input type="radio" name="debit" value="2"><span>Débit doublé</span></label></div></fieldset>
-      <div data-si="reglable"><label class="nom" for="places"><span id="nomPlaces"></span> : <output id="oPlaces" for="places"></output></label><input type="range" id="places" min="0" max="5"></div>
-      <div data-si="reglable"><label class="nom" for="messages">Messages par capteur : <output id="oMessages" for="messages"></output></label><input type="range" id="messages" min="1" max="5"></div>
-      <fieldset data-si="usine" class="large"><legend>Qui passe en premier ?</legend><div class="choix" id="ordres"></div></fieldset>
+      <fieldset data-si="reglable"><legend data-t="sortie">Tube de sortie</legend><div class="choix">
+        <label><input type="radio" name="debit" value="1" checked><span data-t="debitNormal">Débit normal</span></label>
+        <label><input type="radio" name="debit" value="2"><span data-t="debitDouble">Débit doublé</span></label></div></fieldset>
+      <div data-si="reglable"><label class="nom" for="places"><span id="nomPlaces"></span> <output id="oPlaces" for="places"></output></label><input type="range" id="places" min="0" max="5"></div>
+      <div data-si="reglable"><label class="nom" for="messages"><span data-t="messagesParCapteur">Messages par capteur :</span> <output id="oMessages" for="messages"></output></label><input type="range" id="messages" min="1" max="5"></div>
+      <fieldset data-si="usine" class="large"><legend data-t="quiPasse">Qui passe en premier ?</legend><div class="choix" id="ordres"></div></fieldset>
     </form>
-    <section id="resultat" aria-label="Résultat"></section>
+    <section id="resultat" aria-label="Résultat" data-t-nom="resultat"></section>
   </div>
   <p id="annonce" class="cache" aria-live="polite"></p>
-  <section class="etagere" data-si="usine" aria-labelledby="tEssais"><h2 id="tEssais">Vos essais</h2><div id="essais"></div></section>
+  <section class="etagere" data-si="usine" aria-labelledby="tEssais"><h2 id="tEssais" data-t="essais">Vos essais</h2><div id="essais"></div></section>
 </main>
 <footer>
-  <h2>D'où viennent ces alarmes ?</h2>
+  <h2 data-t="origine">D'où viennent ces alarmes ?</h2>
   <div class="colonnes">
-    <p>Du simulateur Python du projet. La page rejoue six incidents enregistrés, message par message ; un test automatique compare les pertes à celles du simulateur. Un incident fait parler 30 % des capteurs en même temps.</p>
-    <p>C'est une simulation, pas un réseau 4G ou 5G réel. « 5G-like » et « LTE-like » sont des réglages inspirés de mesures publiées. Les 100 ms de la mission sont un but de jeu, pas une norme.</p>
-    <p>Mini-projet du module Systèmes mobiles avancés (4G/5G), par Rajae Elkamili, Houda Riad et Chaimae Bahlaouane.</p>
+    <p data-t="origine1">Du simulateur Python du projet. La page rejoue six incidents enregistrés, message par message ; un test automatique compare les pertes à celles du simulateur. Un incident fait parler 30 % des capteurs en même temps.</p>
+    <p data-t="origine2">C'est une simulation, pas un réseau 4G ou 5G réel. « 5G-like » et « LTE-like » sont des réglages inspirés de mesures publiées. Les 100 ms de la mission sont un but de jeu, pas une norme.</p>
+    <p data-t="origine3">Mini-projet du module Systèmes mobiles avancés (4G/5G), par Rajae Elkamili, Houda Riad et Chaimae Bahlaouane.</p>
   </div>
 </footer>
+<script src="textes.js"></script>
 <script src="moteur.js"></script>
 <script src="data/mesures.js"></script>
 <script src="data/incident-1.js"></script>

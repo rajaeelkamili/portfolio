@@ -595,7 +595,7 @@
     if (p.next) h += "<div><h4>" + L.next + "</h4><ul>" + tx(p.next).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     if (p.notes) h += '<div class="note">' + esc(tx(p.notes)) + "</div>";
     if (p.links) {
-      h += '<div class="links">' + (p.links.site ? '<a class="btn solid" target="_blank" rel="noreferrer" href="' + p.links.site + '">' + (p.links.siteLabel ? tx(p.links.siteLabel) : t.links.site) + " ↗</a>" : "") +
+      h += '<div class="links">' + (p.links.site ? '<a class="btn solid" target="_blank" rel="noreferrer" href="' + tx(p.links.site) + '">' + (p.links.siteLabel ? tx(p.links.siteLabel) : t.links.site) + " ↗</a>" : "") +
         (p.links.repo ? '<a class="btn ' + (p.links.site ? "plain" : "solid") + '" target="_blank" rel="noreferrer" href="' + p.links.repo + '">' + t.links.repo + " ↗</a>" : "") +
         (p.links.demo ? '<a class="btn plain" target="_blank" rel="noreferrer" href="' + p.links.demo + '">' + t.links.demo + " ↗</a>" : "") + "</div>";
     }
