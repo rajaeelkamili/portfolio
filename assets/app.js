@@ -105,7 +105,7 @@
       '<text class="s" x="46" y="146">PRIORITY</text><text class="s" x="100" y="146">+ MEM, 1 MSG</text>' +
       '<text class="s" x="46" y="50">81 %</text><text class="k" x="100" y="117">0.1 %</text>' +
       '<text class="big" x="222" y="74">85 ms</text><text class="s" x="224" y="90">P95 LATENCY</text>' +
-      '<text class="s" x="222" y="114">M/G/1 · 0.8 %</text><text class="s" x="222" y="128">25 TESTS</text>',
+      '<text class="s" x="222" y="114">M/G/1 · 0.8 %</text><text class="s" x="222" y="128">28 TESTS</text>',
     search:
       '<circle class="bx" cx="94" cy="82" r="30"/>' +
       '<text class="t" x="94" y="80" text-anchor="middle">PFE</text><text class="s" x="94" y="94" text-anchor="middle">FINDER</text>' +
@@ -595,7 +595,7 @@
     if (p.next) h += "<div><h4>" + L.next + "</h4><ul>" + tx(p.next).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
     if (p.notes) h += '<div class="note">' + esc(tx(p.notes)) + "</div>";
     if (p.links) {
-      h += '<div class="links">' + (p.links.site ? '<a class="btn solid" target="_blank" rel="noreferrer" href="' + p.links.site + '">' + t.links.site + " ↗</a>" : "") +
+      h += '<div class="links">' + (p.links.site ? '<a class="btn solid" target="_blank" rel="noreferrer" href="' + p.links.site + '">' + (p.links.siteLabel ? tx(p.links.siteLabel) : t.links.site) + " ↗</a>" : "") +
         (p.links.repo ? '<a class="btn ' + (p.links.site ? "plain" : "solid") + '" target="_blank" rel="noreferrer" href="' + p.links.repo + '">' + t.links.repo + " ↗</a>" : "") +
         (p.links.demo ? '<a class="btn plain" target="_blank" rel="noreferrer" href="' + p.links.demo + '">' + t.links.demo + " ↗</a>" : "") + "</div>";
     }
