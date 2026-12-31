@@ -1,7 +1,7 @@
 // Les deux scènes. Elles ne calculent rien : elles montrent l'état d'un Rejeu à l'instant s.t.
 const PALETTE = { mur: "#2a7a75", murHaut: "#1f625e", laiton: "#c9973f", reflet: "#e9c67c", alarme: "#e02d1c", ordinaire: "#fff6dc" };
 const hasard = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-const nombre = n => n.toLocaleString("fr-FR");
+const nombre = n => n.toLocaleString(T.locale);
 
 let c, L, H, etroit, police;   // contexte, largeur et hauteur du dessin, écran étroit, police de la page
 function preparer(canvas) {
@@ -90,14 +90,14 @@ function dessinerUsine(s) {
   const file = commun ? [...r.files[0], ...r.files[1]].sort((a, b) => a.id - b.id) : r.files[1];
   file.forEach((p, i) => boite(bx + 7 + (i % f.colonnes) * k, by - (Math.floor(i / f.colonnes) + 1) * k, k * .82, k * .8, p.alarme ? PALETTE.alarme : PALETTE.ordinaire, k * .32));
   c.strokeStyle = "#e9fffb"; c.lineWidth = 3; c.beginPath(); c.roundRect(bx - 6, haut, bl + 12, bh + 8, 10); c.stroke();
-  texte(`${nombre(file.length)} / ${nombre(places)} places`, bx + 66, haut - 12, 17, file.length >= places * .97 ? "#ffd34d" : "#fff");
+  texte(T.dOccupation(nombre(file.length), nombre(places)), bx + 66, haut - 12, 17, file.length >= places * .97 ? "#ffd34d" : "#fff");
 
   // tube de sortie et salle de contrôle
   const sx = etroit ? Math.min(bx + bl - 14, 430) : bx + bl - 14, sy = sol - 60, cx = etroit ? L - 74 : L - 120, cl = etroit ? 120 : 164;
   const sortie = [[sx, by + 18], [sx, sy], [cx - 46, sy]];
   if (s.reglage.debit === 2) trait(sortie, PALETTE.laiton, 26);
   tube(sortie);
-  boite(cx - 52, sol - 150, cl, 150, "#f3e7c6", 6); boite(cx - 52, sol - 150, cl, 30, "#17504d", 6); texte("Contrôle", cx - 42, sol - 129, 16, "#fff");
+  boite(cx - 52, sol - 150, cl, 150, "#f3e7c6", 6); boite(cx - 52, sol - 150, cl, 30, "#17504d", 6); texte(T.dControle, cx - 42, sol - 129, 16, "#fff");
   const recents = r.journal.slice(-60).filter(e => e.sorte === "transmis" && t - e.t < VOL);
   disque(cx + 8, sol - 79, 14, "#2b1b14"); boite(cx - 10, sol - 58, 36, 58, "#c9973f", 10); disque(cx + 8, sol - 71, 12, "#a66e4a");
   boite(cx - 46, sol - 34, cl - 14, 34, "#17504d", 3); disque(cx + 42, sol - 44, 8, recents.some(e => e.p.alarme && t - e.t > VOL - 8) ? "#ff3a26" : "#7d9b95");
@@ -120,12 +120,12 @@ function dessinerUsine(s) {
     c.save(); c.translate(x0 + (x1 - x0) * chute, haut + (y1 - haut) * chute * chute - 60 * chute * (1 - chute)); c.rotate(hasard(i + 3) * 3 + chute * 3);
     boite(-6, -4, 12, 8, hasard(i + 8) > .5 ? PALETTE.alarme : "#c22a1d", 4); c.restore();
   });
-  if (tombees.length) texte(`${nombre(tombees.length)} alarmes par terre`, tx, H - 10, 17, "#fff", "center");
+  if (tombees.length) texte(T.dParTerre(tombees.length, nombre(tombees.length)), tx, H - 10, 17, "#fff", "center");
 
   // poignée pour agrandir le bocal
   zones.poignee = { x: bx + bl + 6, y: haut, bx, by };
   if (!enCours) { disque(zones.poignee.x, haut, etroit ? 15 : 11, "#ffd34d"); trait([[zones.poignee.x - 4, haut + 4], [zones.poignee.x + 4, haut - 4]], "#17302f", 3); }
-  if (s.phase === "pret") texte("Touchez une machine pour la casser", etroit ? 300 : 215, etroit ? H - 14 : sol + 36, 17, "#fff", "center");
+  if (s.phase === "pret") texte(T.dTouchez, etroit ? 300 : 215, etroit ? H - 14 : sol + 36, 17, "#fff", "center");
 }
 
 // ---------- Le standard ----------
@@ -148,15 +148,15 @@ function dessinerStandard(s) {
   const r = s.rejeu;
   boite(0, 0, L, H, "#6b3f28");
   for (let i = 0; i < H / 28 + 1; i++) trait([[0, i * 28 + hasard(i) * 10], [L * .4, i * 28 + hasard(i + 5) * 14], [L, i * 28 + hasard(i + 9) * 10]], i % 2 ? "#74462d" : "#623822", 7);
-  tableau(etroit ? [20, 20, 560, 240] : [28, 26, 600, H - 52], "Alarmes", r.files[1], r.places, "#ff3b22", "#4a1914");
-  tableau(etroit ? [20, 272, 560, 150] : [646, 26, 250, H - 52], "Ordinaire", r.files[0], r.places, "#ffe9ae", "#4a4437");
+  tableau(etroit ? [20, 20, 560, 240] : [28, 26, 600, H - 52], T.dAlarmes, r.files[1], r.places, "#ff3b22", "#4a1914");
+  tableau(etroit ? [20, 272, 560, 150] : [646, 26, 250, H - 52], T.dOrdinaire, r.files[0], r.places, "#ffe9ae", "#4a4437");
   const cx = etroit ? 92 : 1048, cy = etroit ? 540 : 154, ky = cy + (r.levier ? -52 : 52);
   boite(cx - (etroit ? 66 : 112), etroit ? 438 : 26, etroit ? 132 : 224, etroit ? 204 : 252, "#d8cba9", 12);
   boite(cx - 13, cy - 72, 26, 144, "#241711", 13); trait([[cx, cy], [cx, ky]], "#b9b9b4", 12);
   disque(cx, ky, 24, r.levier ? "#c22a1d" : "#f6ecd0"); disque(cx - 7, ky - 8, 7, "#ffffff99");
-  if (!etroit) { texte("Alarmes", cx, 56, 17, "#241711", "center"); texte("Ordinaire", cx, cy + 108, 17, "#241711", "center"); }
+  if (!etroit) { texte(T.dAlarmes, cx, 56, 17, "#241711", "center"); texte(T.dOrdinaire, cx, cy + 108, 17, "#241711", "center"); }
   const dx = etroit ? 200 : 936, dy = etroit ? 438 : 294, l = etroit ? 84 : 56, h = etroit ? 112 : 70;
-  boite(dx, dy, etroit ? 380 : 224, etroit ? 204 : 128, "#d8cba9", 12); texte("Alarmes perdues", dx + (etroit ? 190 : 112), dy + (etroit ? 44 : 30), 17, "#241711", "center");
+  boite(dx, dy, etroit ? 380 : 224, etroit ? 204 : 128, "#d8cba9", 12); texte(T.perdues, dx + (etroit ? 190 : 112), dy + (etroit ? 44 : 30), 17, "#241711", "center");
   [...String(r.perdus[1]).padStart(3, "0")].forEach((d, i) => {
     const x = dx + (etroit ? 52 : 22) + i * (l + 8), y = dy + (etroit ? 66 : 44);
     boite(x, y, l, h, "#1b1a1a", 6); boite(x, y + h / 2 - 1, l, 2, "#555");

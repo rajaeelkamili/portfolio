@@ -18,10 +18,12 @@ header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); ga
 h1 { margin: 0; font-size: clamp(29px, 3.6vw, 46px); line-height: 1.05; text-wrap: balance; }
 h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; }
 .intro p { margin: 0; max-width: 62ch; }
-nav { display: flex; gap: 22px; margin-bottom: 4px; }
-nav button { all: unset; cursor: pointer; min-height: 44px; display: flex; align-items: center; border-bottom: 3px solid transparent; }
-nav button:focus-visible { outline: 3px solid #0b57ff; }
-nav button[aria-current=page] { border-color: var(--rouge); font-weight: 700; }
+.barre { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 4px; }
+nav, .langues { display: flex; gap: 22px; }
+.langues { gap: 14px; }
+nav button, .langues button { all: unset; cursor: pointer; min-height: 44px; display: flex; align-items: center; border-bottom: 3px solid transparent; }
+nav button:focus-visible, .langues button:focus-visible { outline: 3px solid #0b57ff; }
+nav button[aria-current=page], .langues button[aria-pressed=true] { border-color: var(--rouge); font-weight: 700; }
 canvas { display: block; width: 100%; touch-action: pan-y; }
 
 .pupitre { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px 44px; padding-block: 16px 22px; }
@@ -32,6 +34,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
 legend, .nom { display: block; padding: 0; margin-bottom: 4px; font-weight: 700; }
 .bouton { font: inherit; font-weight: 700; color: var(--encre); background: var(--repos); border: 0; border-radius: var(--rond); min-height: 46px; padding: 9px 19px; cursor: pointer; }
 .bouton.principal { background: var(--rouge); color: #fff; }
+.bouton:disabled { opacity: .5; cursor: progress; }
 .bouton:hover { filter: brightness(1.07); }
 .levier .bouton { flex: 1 1 180px; min-height: 60px; font-size: 18px; }
 .levier .bouton[aria-pressed=true] { background: var(--actif); color: #fff; }
